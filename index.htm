@@ -222,8 +222,9 @@
           <div>
             <label class="block font-semibold text-emerald-900 mb-1">ಅಕ್ಷಾಂಶ / ರೇಖಾಂಶ</label>
             <div class="grid grid-cols-2 gap-1">
-              <input type="number" step="0.0001" id="inLat" value="13.6278" title="Latitude" class="w-full px-2 py-1.5 rounded-lg border border-emerald-200 focus:outline-none focus:ring-1 focus:ring-emerald-600 bg-white font-mono" required>
-              <input type="number" step="0.0001" id="inLon" value="74.6931" title="Longitude" class="w-full px-2 py-1.5 rounded-lg border border-emerald-200 focus:outline-none focus:ring-1 focus:ring-emerald-600 bg-white font-mono" required>
+              <!-- EDITED: step="any" min="-90" max="90" on #inLat and step="any" min="-180" max="180" on #inLon -->
+              <input type="number" step="any" min="-90" max="90" id="inLat" value="13.6278" title="Latitude" class="w-full px-2 py-1.5 rounded-lg border border-emerald-200 focus:outline-none focus:ring-1 focus:ring-emerald-600 bg-white font-mono" required>
+              <input type="number" step="any" min="-180" max="180" id="inLon" value="74.6931" title="Longitude" class="w-full px-2 py-1.5 rounded-lg border border-emerald-200 focus:outline-none focus:ring-1 focus:ring-emerald-600 bg-white font-mono" required>
             </div>
           </div>
           <div class="flex items-end">
@@ -783,6 +784,8 @@
     ];
 
     let placeDebounceTimer = null;
+    // EDITED: Store filtered/API suggestions safely to avoid quote/character breaking in inline handlers
+    let CURRENT_SUGGESTIONS = [];
 
     function onPlaceInput(val) {
       const sugBox = document.getElementById('placeSuggestions');
@@ -801,13 +804,16 @@
       placeDebounceTimer = setTimeout(async () => {
         try {
           const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(val)}&limit=7&addressdetails=1`);
+          if (!res.ok) return;
           const data = await res.json();
-          if (data && data.length > 0) {
-            const apiMatches = data.map(item => ({
-              name: item.display_name.split(',').slice(0, 3).join(', '),
-              lat: parseFloat(item.lat),
-              lon: parseFloat(item.lon)
-            }));
+          if (Array.isArray(data) && data.length > 0) {
+            const apiMatches = data
+              .map(item => ({
+                name: (item.display_name || '').split(',').slice(0, 3).join(', ').trim(),
+                lat: parseFloat(item.lat),
+                lon: parseFloat(item.lon)
+              }))
+              .filter(item => item.name && Number.isFinite(item.lat) && Number.isFinite(item.lon));
             const combined = [...localMatches];
             apiMatches.forEach(am => {
               if (!combined.some(c => Math.abs(c.lat - am.lat) < 0.05 && Math.abs(c.lon - am.lon) < 0.05)) {
@@ -824,24 +830,39 @@
 
     function renderSuggestions(matches) {
       const sugBox = document.getElementById('placeSuggestions');
+      if (!sugBox) return;
       if (!matches || matches.length === 0) {
         sugBox.classList.add('hidden');
         return;
       }
-      sugBox.innerHTML = matches.map((m) => `
-        <div onclick="selectCity('${m.name.replace(/'/g, "\\'")}', ${m.lat}, ${m.lon})" class="px-3 py-2 hover:bg-emerald-50 active:bg-emerald-100 cursor-pointer border-b border-emerald-50 last:border-none flex justify-between items-center text-xs">
+      CURRENT_SUGGESTIONS = matches;
+      sugBox.innerHTML = matches.map((m, idx) => `
+        <div onclick="selectCityByIndex(${idx})" class="px-3 py-2 hover:bg-emerald-50 active:bg-emerald-100 cursor-pointer border-b border-emerald-50 last:border-none flex justify-between items-center text-xs">
           <span class="font-semibold text-emerald-950 truncate max-w-[200px] sm:max-w-xs">${m.name}</span>
-          <span class="text-[10px] text-emerald-700 font-mono shrink-0 ml-2">${m.lat.toFixed(2)}°, ${m.lon.toFixed(2)}°</span>
+          <span class="text-[10px] text-emerald-700 font-mono shrink-0 ml-2">${Number(m.lat).toFixed(2)}°, ${Number(m.lon).toFixed(2)}°</span>
         </div>
       `).join('');
       sugBox.classList.remove('hidden');
     }
 
+    function selectCityByIndex(idx) {
+      const m = CURRENT_SUGGESTIONS[idx];
+      if (!m) return;
+      selectCity(m.name, m.lat, m.lon);
+    }
+
     function selectCity(name, lat, lon) {
+      const numLat = Number(lat);
+      const numLon = Number(lon);
+      if (!Number.isFinite(numLat) || !Number.isFinite(numLon)) {
+        showToast("ಅಕ್ಷಾಂಶ ಅಥವಾ ರೇಖಾಂಶ ಮಾಹಿತಿ ಸರಿಯಾಗಿಲ್ಲ!");
+        return;
+      }
       document.getElementById('inPlace').value = name;
-      document.getElementById('inLat').value = lat;
-      document.getElementById('inLon').value = lon;
+      document.getElementById('inLat').value = numLat;
+      document.getElementById('inLon').value = numLon;
       document.getElementById('placeSuggestions').classList.add('hidden');
+      computeAndRender();
     }
 
     document.addEventListener('click', (e) => {
@@ -1114,7 +1135,6 @@
           const sinDec = Math.sin(this.toRad(snapRise.eps0)) * Math.sin(this.toRad(snapRise.sunSayana));
           let decRise = Math.asin(Math.max(-1, Math.min(1, sinDec)));
           
-          // Vedic Sun-center (0 deg altitude)
           let cosH0Rise = (-Math.sin(phi) * Math.sin(decRise)) / (Math.cos(phi) * Math.cos(decRise) || 1e-6);
           if (isNaN(cosH0Rise)) cosH0Rise = 0;
           cosH0Rise = Math.max(-1, Math.min(1, cosH0Rise));
@@ -1477,7 +1497,6 @@
       return 1;
     }
 
-    // ಗ್ರಹ ಸಮಯ ಗಣನೆ ಫಂಕ್ಷನ್ (Graha Samaya #1..27 Formula)
     function calculateGrahaSamaya(planetRashi, lagnaRashi, dashaOrderNumber) {
       const planetFromLagna = ((planetRashi - lagnaRashi + 12) % 12) + 1;
       const lagnaFromAries = lagnaRashi;
@@ -1488,7 +1507,6 @@
       return samayaNumber;
     }
 
-    // ವಿಂಶೋತ್ತರಿ ದಶಾ-ಭುಕ್ತಿ ಗಣನೆ ಫಂಕ್ಷನ್ (Vimshottari Dasha & Bhukti Engine)
     function calculateVimshottari(moonDeg, birthDate, daysPerYear = 365.256364) {
       const nakSpan = 360.0 / 27.0;
       const elapsedInNak = moonDeg % nakSpan;
@@ -1558,7 +1576,6 @@
         return map[sign1To12] || 'Surya';
       }
 
-      // Natural Friendship (Naisargika Maitri): +1 Friend, 0 Neutral, -1 Enemy
       static getNaturalRel(p1, p2) {
         if (p1 === p2) return 1;
         const table = {
@@ -1573,19 +1590,16 @@
         return (table[p1] && table[p1][p2] !== undefined) ? table[p1][p2] : 0;
       }
 
-      // Tatkalika Maitri (Temporary Friendship based on D1 sign distance: 2,3,4,10,11,12 = +1; else -1)
       static getTatkalikaRel(sign1, sign2) {
         const diff = ((sign2 - sign1 + 12) % 12) + 1;
         return [2, 3, 4, 10, 11, 12].includes(diff) ? 1 : -1;
       }
 
-      // Panchadha Maitri Score for Saptavargaja (45, 30, 22.5, 15, 7.5, 3.75, 1.875) & Vimshopaka (20, 18, 15, 10, 7, 5)
       static getDignityCategory(pKey, signIdx, degInSign, d1Signs) {
         const ownSigns = {
           Surya: [5], Chandra: [4], Kuja: [1, 8], Budha: [3, 6],
           Guru: [9, 12], Sukra: [2, 7], Shani: [10, 11]
         };
-        // Moolatrikona check (for D1, and general sign check)
         const mt = {
           Surya: { sign: 5, max: 20 },
           Chandra: { sign: 2, min: 3, max: 30 },
@@ -1619,7 +1633,6 @@
         return 'ADHISHATRU';
       }
 
-      // Drishti (Special Vedic Aspects in Virupas, max 60)
       static getAspectVirupa(aspectingKey, diffDeg) {
         const d = this.norm(diffDeg);
         let base = 0;
@@ -1631,37 +1644,30 @@
         else if (d >= 180 && d <= 300) base = 60.0 - (d - 180) * 0.5;
         else base = 0;
 
-        // Special full aspects (60 virupas)
         if (aspectingKey === 'Kuja') {
           if (d >= 90 && d <= 120) {
-            // 4th house aspect (90-120 peak at 90)
             const bonus = 15.0 * (1.0 - Math.abs(d - 90) / 30.0);
             base = Math.min(60.0, base + bonus);
           }
           if (d >= 210 && d <= 240) {
-            // 8th house aspect (210-240 peak at 210)
             const bonus = 15.0 * (1.0 - Math.abs(d - 210) / 30.0);
             base = Math.min(60.0, base + bonus);
           }
         } else if (aspectingKey === 'Guru') {
           if (d >= 120 && d <= 150) {
-            // 5th house aspect (120-150 peak at 120)
             const bonus = 60.0 * (1.0 - Math.abs(d - 120) / 30.0);
             base = Math.max(base, bonus);
           }
           if (d >= 240 && d <= 270) {
-            // 9th house aspect (240-270 peak at 240)
             const bonus = 30.0 * (1.0 - Math.abs(d - 240) / 30.0);
             base = Math.min(60.0, base + bonus);
           }
         } else if (aspectingKey === 'Shani') {
           if (d >= 60 && d <= 90) {
-            // 3rd house aspect (60-90 peak at 60)
             const bonus = 45.0 * (1.0 - Math.abs(d - 60) / 30.0);
             base = Math.max(base, bonus);
           }
           if (d >= 270 && d <= 300) {
-            // 10th house aspect (270-300 peak at 270)
             const bonus = 45.0 * (1.0 - Math.abs(d - 270) / 30.0);
             base = Math.min(60.0, base + bonus);
           }
@@ -1676,7 +1682,6 @@
           Budha: 'ಬುಧ (Mercury)', Guru: 'ಗುರು (Jupiter)', Sukra: 'ಶುಕ್ರ (Venus)', Shani: 'ಶನಿ (Saturn)'
         };
 
-        // 1. Vedic Sunrise & Sunset
         const [yr, mo, dy] = c.dateStr.split('-').map(Number);
         const timeParts = c.timeStr.split(':').map(Number);
         const decHour = (timeParts[0] || 0) + (timeParts[1] || 0) / 60.0 + (timeParts[2] || 0) / 3600.0;
@@ -1688,17 +1693,13 @@
         const dinamana = (ss >= sr) ? (ss - sr) : (ss + 24 - sr);
         const ratrimana = 24.0 - dinamana;
 
-        // 2. D1 signs map
         const d1Signs = {};
         keys7.forEach(k => { d1Signs[k] = c.planets[k].sph.rashiIdx; });
 
-        // 3. Benefic / Malefic determination for Kaala & Drik Bala
-        // Paksha: Shukla Ashtami (tithiIdx >= 7) to Krishna Ashtami (tithiIdx <= 22) -> Chandra Benefic
         const tithiDiff = this.norm(c.planets.Chandra.siderealDeg - c.planets.Surya.siderealDeg);
-        const tithiIdx = Math.floor(tithiDiff / 12.0); // 0 to 29
+        const tithiIdx = Math.floor(tithiDiff / 12.0);
         const isMoonBenefic = (tithiIdx >= 7 && tithiIdx <= 22);
 
-        // Budha benefic if not conjoined with malefic in D1 (Surya, Kuja, Shani, Rahu, Ketu, or waning Moon)
         const budhaSign = d1Signs.Budha;
         const maleficSigns = [d1Signs.Surya, d1Signs.Kuja, d1Signs.Shani, c.planets.Rahu.sph.rashiIdx, c.planets.Ketu.sph.rashiIdx];
         if (!isMoonBenefic) maleficSigns.push(d1Signs.Chandra);
@@ -1714,13 +1715,11 @@
           Shani: false
         };
 
-        // 4. Exaltation Points (Paramochcha)
         const exaltPoints = {
           Surya: 10.0, Chandra: 33.0, Kuja: 298.0, Budha: 165.0,
           Guru: 95.0, Sukra: 357.0, Shani: 200.0
         };
 
-        // 5. Saptavargaja Dignity Score Map (480-Virupa System)
         const saptaScoreMap = {
           MOOLATRIKONA: 45.0,
           SWAKSHETRA: 30.0,
@@ -1731,8 +1730,6 @@
           ADHISHATRU: 1.875
         };
 
-        // 6. Digbala Nadir Points (Zero strength point; 180 deg away is 60 virupas)
-        // Guru & Budha -> Lagna (0), Surya & Kuja -> 10th Cusp (9), Shani -> 7th Cusp (6), Chandra & Sukra -> 4th Cusp (3)
         const madhyas = c.sripati.madhyas;
         const digMaxCusps = {
           Guru: madhyas[0],
@@ -1744,22 +1741,18 @@
           Sukra: madhyas[3]
         };
 
-        // 7. Paksha Bala base (Moon-Sun angular distance / 3 = 0..60)
         const pakshaDist = this.arcDist(c.planets.Chandra.siderealDeg, c.planets.Surya.siderealDeg);
-        const beneficPaksha = pakshaDist / 3.0; // 0 to 60
+        const beneficPaksha = pakshaDist / 3.0;
         const maleficPaksha = 60.0 - beneficPaksha;
 
-        // 8. Natonnata Bala (Noon / Midnight interval converted to degrees / 3)
         const localNoon = (sr + ss) / 2.0;
         const localMidnight = (localNoon + 12.0) % 24.0;
         let hrsFromMidnight = Math.abs(decHour - localMidnight);
         if (hrsFromMidnight > 12.0) hrsFromMidnight = 24.0 - hrsFromMidnight;
-        const nathaDeg = hrsFromMidnight * 15.0; // 0 at midnight, 180 at noon
-        const diurnaNatonnata = nathaDeg / 3.0; // 60 at noon, 0 at midnight (Surya, Guru, Sukra)
-        const nocturnaNatonnata = 60.0 - diurnaNatonnata; // 60 at midnight, 0 at noon (Chandra, Kuja, Shani)
+        const nathaDeg = hrsFromMidnight * 15.0;
+        const diurnaNatonnata = nathaDeg / 3.0;
+        const nocturnaNatonnata = 60.0 - diurnaNatonnata;
 
-        // 9. Tribhaga Bala (60 virupas)
-        // Day 3 parts: Budha, Surya, Shani | Night 3 parts: Chandra, Sukra, Kuja | Guru always gets 60
         let tribhagaWinner = 'Budha';
         if (isDay) {
           const elapsedDay = (decHour - sr + 24) % 24;
@@ -1772,26 +1765,22 @@
           tribhagaWinner = part === 0 ? 'Chandra' : (part === 1 ? 'Sukra' : 'Kuja');
         }
 
-        // 10. Abda, Masa, Vara, Hora Bala (15, 30, 45, 60)
-        const vaaraIdx = c.birthDateObj.getDay(); // 0=Sun..6=Sat
+        const vaaraIdx = c.birthDateObj.getDay();
         const vaaraLords = ['Surya', 'Chandra', 'Kuja', 'Budha', 'Guru', 'Sukra', 'Shani'];
         const varaLord = vaaraLords[vaaraIdx];
 
-        // Hora Lord (starts at Vedic sunrise with Vara Lord, 24 equal or 1-hr horas)
         const hrsSinceSunrise = isDay ? (decHour - sr) : ((decHour < sr ? decHour + 24 : decHour) - sr);
         const horaIdx = Math.floor(Math.max(0, hrsSinceSunrise)) % 24;
         const horaSeq = ['Surya', 'Sukra', 'Budha', 'Chandra', 'Shani', 'Guru', 'Kuja'];
         const startHoraPos = horaSeq.indexOf(varaLord);
         const horaLord = horaSeq[(startHoraPos + horaIdx) % 7];
 
-        // Abda (Year) & Masa (Month) Lords based on Ahargana from Epoch (Jan 1, 1900 / Kali/Saka offset)
         const daysSince2000 = Math.floor(c.jd - 2451545.0);
         const abdaDayOffset = ((daysSince2000 % 360) + 360) % 360;
         const abdaLord = vaaraLords[((vaaraIdx - (abdaDayOffset % 7)) + 70) % 7];
         const masaDayOffset = ((daysSince2000 % 30) + 30) % 30;
         const masaLord = vaaraLords[((vaaraIdx - (masaDayOffset % 7)) + 70) % 7];
 
-        // 11. Ayana Bala (Declination based, 60 virupas max)
         const epsRad = EphemerisEngine.toRad(rawPos.eps0 || 23.439);
         const ayanaBalaMap = {};
         keys7.forEach(k => {
@@ -1802,15 +1791,14 @@
           if (k === 'Budha') {
             ayana = 30.0 + (Math.abs(declDeg) / maxDecl) * 30.0;
           } else if (['Surya', 'Kuja', 'Guru', 'Sukra'].includes(k)) {
-            ayana = 30.0 + (declDeg / maxDecl) * 30.0; // Northern declination strong
+            ayana = 30.0 + (declDeg / maxDecl) * 30.0;
           } else {
-            ayana = 30.0 - (declDeg / maxDecl) * 30.0; // Southern declination strong (Chandra, Shani)
+            ayana = 30.0 - (declDeg / maxDecl) * 30.0;
           }
           ayanaBalaMap[k] = Math.max(0, Math.min(60.0, ayana));
         });
 
-        // 12. Chesta Bala (Panchatara Grahas: Chesta Kendra formula; Sun = Ayana; Moon = Paksha)
-        const sunMeanLong = rawPos.sayana.Surya; // Approximated mean/true sun for Chesta Kendra
+        const sunMeanLong = rawPos.sayana.Surya;
         const chestaMap = {
           Surya: ayanaBalaMap.Surya,
           Chandra: isMoonBenefic ? beneficPaksha : maleficPaksha
@@ -1825,19 +1813,16 @@
           chestaMap[k] = Math.max(0, Math.min(60.0, chestaKendra / 3.0));
         });
 
-        // 13. Naisargika Bala (Natural Strength)
         const naisargikaMap = {
           Surya: 60.0, Chandra: 51.43, Sukra: 42.86, Guru: 34.29,
           Budha: 25.71, Kuja: 17.14, Shani: 8.57
         };
 
-        // Required Minimum Rupas (480-Virupa System)
         const minReqRupas = {
           Surya: 5.0, Chandra: 6.0, Kuja: 5.0, Budha: 7.0,
           Guru: 6.5, Sukra: 5.5, Shani: 5.0
         };
 
-        // Calculate preliminary Shadbala before Yuddha Bala
         const results = {};
         const saptaVargas = ['D1', 'D2', 'D3', 'D7', 'D9', 'D12', 'D30'];
 
@@ -1847,12 +1832,9 @@
           const signIdx = p.sph.rashiIdx;
           const degInSign = p.sph.degInSign;
 
-          // --- STHANA BALA ---
-          // (a) Uchcha Bala (0 to 60 virupas)
           const debilPoint = this.norm(exaltPoints[k] + 180.0);
           const uchcha = this.arcDist(deg360, debilPoint) / 3.0;
 
-          // (b) Saptavargaja Bala (D1, D2, D3, D7, D9, D12, D30)
           let saptavargaja = 0;
           saptaVargas.forEach(vKey => {
             const vSign = calculateDivisionalPosition(deg360, vKey);
@@ -1860,19 +1842,16 @@
             saptavargaja += saptaScoreMap[dig];
           });
 
-          // (c) Ojayugmarashyamsa Bala (D1 & D9: Odd for Surya, Kuja, Budha, Guru, Shani; Even for Chandra, Sukra -> 15 each)
           const isFemale = (k === 'Chandra' || k === 'Sukra');
           const d9Sign = calculateDivisionalPosition(deg360, 'D9');
           const d1Match = isFemale ? (signIdx % 2 === 0) : (signIdx % 2 !== 0);
           const d9Match = isFemale ? (d9Sign % 2 === 0) : (d9Sign % 2 !== 0);
           const ojayugma = (d1Match ? 15.0 : 0.0) + (d9Match ? 15.0 : 0.0);
 
-          // (d) Kendradi Bala (Kendra 1,4,7,10 = 60; Panapara 2,5,8,11 = 30; Apoklima 3,6,9,12 = 15)
           const houseD1 = ((signIdx - c.lagnaSphuta.rashiIdx + 12) % 12) + 1;
           const kendradi = [1, 4, 7, 10].includes(houseD1) ? 60.0 : ([2, 5, 8, 11].includes(houseD1) ? 30.0 : 15.0);
 
-          // (e) Drekkana Bala (1st decanate Male: Surya, Guru, Kuja; 2nd Neutral: Budha, Shani; 3rd Female: Chandra, Sukra -> 15)
-          const decanate = Math.floor(degInSign / 10.0) + 1; // 1, 2, 3
+          const decanate = Math.floor(degInSign / 10.0) + 1;
           let drekkana = 0;
           if (decanate === 1 && ['Surya', 'Guru', 'Kuja'].includes(k)) drekkana = 15.0;
           else if (decanate === 2 && ['Budha', 'Shani'].includes(k)) drekkana = 15.0;
@@ -1880,14 +1859,12 @@
 
           const sthanaTotal = uchcha + saptavargaja + ojayugma + kendradi + drekkana;
 
-          // --- DIG BALA (Sripati Cusp based, 0 to 60) ---
           const nadirCusp = this.norm(digMaxCusps[k] + 180.0);
           const digBala = this.arcDist(deg360, nadirCusp) / 3.0;
 
-          // --- KAALA BALA ---
           const natonnata = (k === 'Budha') ? 60.0 : (['Surya', 'Guru', 'Sukra'].includes(k) ? diurnaNatonnata : nocturnaNatonnata);
           let paksha = isPlanetBenefic[k] ? beneficPaksha : maleficPaksha;
-          if (k === 'Chandra') paksha = paksha * 2.0; // Moon's Paksha Bala is doubled (up to 120 virupas)
+          if (k === 'Chandra') paksha = paksha * 2.0;
 
           const tribhaga = (k === 'Guru' || k === tribhagaWinner) ? 60.0 : 0.0;
           const abda = (k === abdaLord) ? 15.0 : 0.0;
@@ -1899,11 +1876,9 @@
 
           const kaalaBeforeWar = natonnata + paksha + tribhaga + amvh + ayana;
 
-          // --- CHESTA & NAISARGIKA ---
           const chesta = chestaMap[k];
           const naisargika = naisargikaMap[k];
 
-          // --- DRIK BALA (Spashta Drishti from all other 6 planets) ---
           let netAspect = 0;
           keys7.forEach(otherK => {
             if (otherK === k) return;
@@ -1925,7 +1900,6 @@
           };
         });
 
-        // 14. Planetary War (Graha Yuddha): Panchatara Grahas within 1°; higher longitude loses its Shadbala diff to winner
         const taragrahas = ['Kuja', 'Budha', 'Guru', 'Sukra', 'Shani'];
         for (let i = 0; i < taragrahas.length; i++) {
           for (let j = i + 1; j < taragrahas.length; j++) {
@@ -1934,7 +1908,6 @@
             const degA = c.planets[pA].siderealDeg;
             const degB = c.planets[pB].siderealDeg;
             if (this.arcDist(degA, degB) <= 1.0) {
-              // Higher longitude loses
               const loser = degA > degB ? pA : pB;
               const winner = degA > degB ? pB : pA;
               const diffBala = Math.abs(results[winner].totalVirupa - results[loser].totalVirupa);
@@ -1948,14 +1921,12 @@
           }
         }
 
-        // 15. Finalize Rupas, Ratio, Rank, Ishta & Kashta Phala
         const rankedList = keys7.map(k => {
           const r = results[k];
           r.totalRupas = r.totalVirupa / 60.0;
           r.reqRupas = minReqRupas[k];
           r.ratio = r.totalRupas / r.reqRupas;
 
-          // Ishta & Kashta Phala: sqrt(UchchaRashmi * ChestaRashmi)
           const uRashmi = Math.max(0, r.uchcha);
           const cRashmi = Math.max(0, r.chesta);
           r.ishta = Math.sqrt(uRashmi * cRashmi);
@@ -1968,8 +1939,6 @@
           results[item.key].rank = idx + 1;
         });
 
-        // 16. Sripati Bhava Bala (12 Houses)
-        // Bhava Bala = Bhavadhipati Bala + Bhava Digbala + Bhava Drikbala (Mercury is ALWAYS benefic in Bhava Drikbala)
         const bhavaBalas = [];
         for (let b = 0; b < 12; b++) {
           const cuspDeg = madhyas[b];
@@ -1977,22 +1946,16 @@
           const lordKey = this.getSignLord(cuspSign);
           const adhipatiBala = results[lordKey].totalVirupa;
 
-          // Bhava Digbala based on Cusp Sign Nature (Nara/Human, Jalachara/Watery, Chatushpada/Quadruped, Keeta/Insect)
-          // Nara (3,6,7,11,1st half 9) -> strongest in 1st (0)
-          // Chatushpada (1,2,5,2nd half 9,1st half 10) -> strongest in 10th (9)
-          // Jalachara (4,12,2nd half 10) -> strongest in 4th (3)
-          // Keeta (8) -> strongest in 7th (6)
           const degInCuspSign = this.norm(cuspDeg) % 30.0;
-          let peakHouseIdx = 0; // default 1st house
-          if (cuspSign === 8) peakHouseIdx = 6; // Keeta -> 7th
-          else if (cuspSign === 4 || cuspSign === 12 || (cuspSign === 10 && degInCuspSign >= 15)) peakHouseIdx = 3; // Jalachara -> 4th
-          else if ([1, 2, 5].includes(cuspSign) || (cuspSign === 9 && degInCuspSign >= 15) || (cuspSign === 10 && degInCuspSign < 15)) peakHouseIdx = 9; // Chatushpada -> 10th
-          else peakHouseIdx = 0; // Nara -> 1st
+          let peakHouseIdx = 0;
+          if (cuspSign === 8) peakHouseIdx = 6;
+          else if (cuspSign === 4 || cuspSign === 12 || (cuspSign === 10 && degInCuspSign >= 15)) peakHouseIdx = 3;
+          else if ([1, 2, 5].includes(cuspSign) || (cuspSign === 9 && degInCuspSign >= 15) || (cuspSign === 10 && degInCuspSign < 15)) peakHouseIdx = 9;
+          else peakHouseIdx = 0;
 
           const houseDistFromPeak = Math.min((b - peakHouseIdx + 12) % 12, (peakHouseIdx - b + 12) % 12);
-          const bhavaDigBala = (6 - houseDistFromPeak) * 10.0; // 0 to 60 virupas
+          const bhavaDigBala = (6 - houseDistFromPeak) * 10.0;
 
-          // Bhava Drikbala (Mercury ALWAYS benefic here)
           let bhavaNetAspect = 0;
           keys7.forEach(pK => {
             const diff = this.norm(cuspDeg - c.planets[pK].siderealDeg);
@@ -2017,20 +1980,19 @@
           });
         }
 
-        // 17. Vimshopaka Bala (20-Point Scale: Shadvarga, Saptavarga, Dashavarga, Shodashavarga)
         const vimDignityPoints = {
           MOOLATRIKONA: 20, SWAKSHETRA: 20, ADHIMITRA: 18,
           MITRA: 15, SAMA: 10, SHATRU: 7, ADHISHATRU: 5
         };
 
         const vargaWeights = {
-          shad: { D1: 6, D2: 2, D3: 4, D9: 5, D12: 2, D30: 1 }, // sum = 20
-          sapta: { D1: 5, D2: 2, D3: 3, D7: 2.5, D9: 4.5, D12: 2, D30: 1 }, // sum = 20
-          dasha: { D1: 3, D2: 1.5, D3: 1.5, D7: 1.5, D9: 1.5, D10: 1.5, D12: 1.5, D16: 1.5, D30: 1.5, D60: 5 }, // sum = 20
+          shad: { D1: 6, D2: 2, D3: 4, D9: 5, D12: 2, D30: 1 },
+          sapta: { D1: 5, D2: 2, D3: 3, D7: 2.5, D9: 4.5, D12: 2, D30: 1 },
+          dasha: { D1: 3, D2: 1.5, D3: 1.5, D7: 1.5, D9: 1.5, D10: 1.5, D12: 1.5, D16: 1.5, D30: 1.5, D60: 5 },
           shodasha: {
             D1: 3.5, D2: 1, D3: 1, D4: 0.5, D7: 0.5, D9: 3, D10: 0.5, D12: 0.5,
             D16: 2, D20: 0.5, D24: 0.5, D27: 0.5, D30: 1, D40: 0.5, D45: 0.5, D60: 4
-          } // sum = 20
+          }
         };
 
         const vimshopakaList = keys7.map(k => {
@@ -2086,6 +2048,11 @@
         const daysPerYear = yearFactorSelect ? parseFloat(yearFactorSelect.value) : 365.256364;
 
         if (!dateStr || !timeStr) return;
+        // EDITED: Guard against invalid/NaN lat or lon outside valid ranges with showToast
+        if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+          showToast("ಸರಿಯಾದ ಅಕ್ಷಾಂಶ (-90 ರಿಂದ 90) ಮತ್ತು ರೇಖಾಂಶ (-180 ರಿಂದ 180) ನಮೂದಿಸಿ!");
+          return;
+        }
 
         const [yr, mo, dy] = dateStr.split('-').map(Number);
         const timeParts = timeStr.split(':').map(Number);
@@ -2962,7 +2929,6 @@
         `;
       }).join('');
 
-      // Populate Plain Text Client Report Box automatically
       const textBox = document.getElementById('plainTextReportBox');
       if (textBox) {
         const janmaRashi = c.planets.Chandra.sph.rashiName;
@@ -3134,7 +3100,6 @@
       showToast("ಜಾತಕ ಅಳಿಸಲಾಗಿದೆ.");
     }
 
-    // Set default values to current local date and time on load
     window.addEventListener('DOMContentLoaded', () => {
       const now = new Date();
       const yyyy = now.getFullYear();
@@ -3154,7 +3119,6 @@
   </script>
 
   <script>
-    // ==================== SIMPLE DEV PASSWORD LOCK (1008) ====================
     const DEV_LOCK_CODE = "1008";
     const DEV_UNLOCK_KEY = "veda_dev_unlocked_1008";
 
