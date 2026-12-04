@@ -172,6 +172,14 @@
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
           <span>ಗ್ರಹಬಲ (ಷಡ್ಬಲ & ಭಾವಬಲ)</span>
         </button>
+        <button onclick="switchTab('tabDiet')" id="btn-tabDiet" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-emerald-950 border border-emerald-300 hover:border-emerald-500 hover:bg-emerald-50 shadow-xs hover:shadow transition-all transform active:scale-95 cursor-pointer">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+          <span>ಗ್ರಹ - ಆಹಾರ - ಆರೋಗ್ಯ</span>
+        </button>
+        <button onclick="switchTab('tabHealthCross')" id="btn-tabHealthCross" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-emerald-950 border border-emerald-300 hover:border-emerald-500 hover:bg-emerald-50 shadow-xs hover:shadow transition-all transform active:scale-95 cursor-pointer">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+          <span>ಆರೋಗ್ಯ ಕ್ರಾಸ್-ವೆರಿಫಿಕೇಶನ್</span>
+        </button>
         <button onclick="switchTab('tabClientReport')" id="btn-tabClientReport" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-emerald-950 border border-emerald-300 hover:border-emerald-500 hover:bg-emerald-50 shadow-xs hover:shadow transition-all transform active:scale-95 cursor-pointer">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
           <span>ರಿಪೋರ್ಟ್</span>
@@ -564,6 +572,38 @@
       </section>
     </div>
 
+    <!-- TAB 5: ಗ್ರಹ - ಆಹಾರ - ಆರೋಗ್ಯ -->
+    <div id="tabDiet" class="tab-content hidden space-y-4">
+      <section class="bg-white p-4 sm:p-5 rounded-2xl border border-emerald-100 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 pb-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-emerald-950 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-700"></span>
+              ಗ್ರಹ - ಧಾನ್ಯ - ಆಹಾರ - ಆರೋಗ್ಯ ಹೊಂದಾಣಿಕೆ (Ahara Compatibility Engine)
+            </h3>
+            <p class="text-xs text-emerald-700 mt-0.5">ಗ್ರಹ ಗುಣಮಟ್ಟದ ಆಧಾರದಲ್ಲಿ ಧಾನ್ಯ, ರತ್ನ, ಮೂಲಿಕೆ ಹಾಗೂ ಸಾಂಪ್ರದಾಯಿಕ ಆರೋಗ್ಯ ಹೊಂದಾಣಿಕೆ</p>
+          </div>
+        </div>
+        <div id="dietGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </section>
+    </div>
+
+    <!-- TAB 6: ಆರೋಗ್ಯ ಕ್ರಾಸ್-ವೆರಿಫಿಕೇಶನ್ ಸರ್ವೇ -->
+    <div id="tabHealthCross" class="tab-content hidden space-y-4">
+      <section class="bg-white p-4 sm:p-5 rounded-2xl border border-emerald-100 shadow-xs space-y-4">
+        <div class="border-b border-emerald-100 pb-3">
+          <h3 class="text-sm sm:text-base font-bold text-emerald-950 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-700"></span>
+            ಆರೋಗ್ಯ ಕ್ರಾಸ್-ವೆರಿಫಿಕೇಶನ್ ಸರ್ವೇ (Client Food & Reaction Logging)
+          </h3>
+          <p class="text-xs text-emerald-700 mt-0.5">
+            ಆಯಾ ಗ್ರಹದ ಧಾನ್ಯಗಳನ್ನು ಸೇವಿಸಿದಾಗ ಕ್ಲೈಂಟ್‌ನ ನೈಜ ಶಾರೀರಿಕ ಅನುಭವ ದಾಖಲಿಸಿ ಜಾತಕ ಫಲ ತಾಳೆ ನೋಡಿ
+          </p>
+        </div>
+        <div id="healthCrossGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </section>
+    </div>
+
     <!-- TAB 7: ರಿಪೋರ್ಟ್ (Plain Text Copy-Paste Format + Summary Table) -->
     <div id="tabClientReport" class="tab-content hidden space-y-4">
       <section class="bg-white p-4 sm:p-6 rounded-2xl border border-emerald-200 shadow-xs space-y-5" id="printableReportArea">
@@ -573,18 +613,22 @@
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-emerald-950 tracking-tight flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              ಸಿದ್ಧ ಟೆಕ್ಸ್ಟ್ ರಿಪೋರ್ಟ್ (Ready-to-Copy Text Report)
             </h2>
             <p class="text-xs text-emerald-700 mt-0.5">
+              WhatsApp ಅಥವಾ ನೋಟ್‌ಪ್ಯಾಡ್‌ಗೆ ನೇರವಾಗಿ ಕಾಪಿ-ಪೇಸ್ಟ್ ಮಾಡಲು ಸಿದ್ಧವಾದ ಪಠ್ಯ ವರದಿ
             </p>
           </div>
           <button type="button" onclick="copyTextReport()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 active:bg-emerald-950 text-white text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer">
             <span>📋</span>
+            <span>ಟೆಕ್ಸ್ಟ್ ಕಾಪಿ ಮಾಡಿ (Copy Text Report)</span>
           </button>
         </div>
 
         <!-- Ready-to-Copy Plain Text Report Box -->
         <div class="space-y-2">
           <div class="flex items-center justify-between text-[11px] font-semibold text-emerald-800 px-1">
+            <span>ಪಠ್ಯ ವರದಿ ಪೂರ್ವವೀಕ್ಷಣೆ (Plain Text Preview):</span>
             <span class="text-emerald-600">WhatsApp / Notepad ಗೆ ನೇರವಾಗಿ ಪೇಸ್ಟ್ ಮಾಡಬಹುದು</span>
           </div>
           <textarea id="plainTextReportBox" rows="20" class="w-full p-4 rounded-2xl bg-[#fbfefc] border-2 border-emerald-200 focus:border-emerald-600 focus:outline-none text-xs sm:text-sm font-mono text-gray-900 leading-relaxed custom-scrollbar shadow-inner" readonly></textarea>
@@ -911,7 +955,7 @@
       27: { name: "ಸ್ತ್ರೀಸಂಗ ಸಮಯ", cat: "ಅಶುಭ", desc: "ಶೀಘ್ರಕೋಪಿ, ಕಾಮುಕ, ಪರನಿಂದಕ, ಕುಯುಕ್ತಿ ಉಳ್ಳವ, ನಿಂದ್ಯ, ಧನಹಾನಿ, ಭೇದೋಪಾಯಬಲ್ಲವ." }
     };
 
-    /* High Precision Ephemeris Engine with Robust Boundary Protections */
+    /* High Precision Ephemeris Engine (VSOP87 / Meeus Truncated + GAST + Chitrapaksha Lahiri) */
     class EphemerisEngine {
       static toRad(d) { return d * Math.PI / 180.0; }
       static toDeg(r) { return r * 180.0 / Math.PI; }
@@ -924,115 +968,261 @@
         return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + B - 1524.5 + (decimalHourUtc / 24.0);
       }
 
-      static getLahiriAyanamsa(jd) {
+      static getDeltaTDays(jd) {
+        // Approximate Delta-T (TT - UT) in days for high precision planetary ephemeris
+        const year = 2000.0 + (jd - 2451545.0) / 365.25;
+        let dtSec = 64.0;
+        if (year >= 2005 && year <= 2050) {
+          const t = year - 2000;
+          dtSec = 62.92 + 0.32217 * t + 0.005589 * t * t;
+        } else if (year >= 1986 && year < 2005) {
+          const t = year - 2000;
+          dtSec = 63.86 + 0.3345 * t - 0.060374 * t * t + 0.0017275 * t * t * t;
+        } else if (year >= 1961 && year < 1986) {
+          const t = year - 1975;
+          dtSec = 45.45 + 1.067 * t - (t * t) / 260.0;
+        } else {
+          const t = (year - 2000) / 100.0;
+          dtSec = 64.0 + 25.0 * t * t;
+        }
+        return dtSec / 86400.0;
+      }
+
+      static getNutationAndObliquity(jd) {
         const T = (jd - 2451545.0) / 36525.0;
-        const prec = (5029.0966 * T + 1.11161 * T * T - 0.000113 * T * T * T) / 3600.0;
-        const omega = this.normDeg(125.04452 - 1934.136261 * T);
-        const nutationLong = (-17.20 * Math.sin(this.toRad(omega)) - 1.32 * Math.sin(this.toRad(2 * (280.4665 + 36000.7698 * T)))) / 3600.0;
-        const baseAyanamsa = 23.85709167;
-        return baseAyanamsa + prec + nutationLong;
+        const D = this.normDeg(297.85036 + 445267.111480 * T - 0.0019142 * T * T + (T * T * T) / 189474.0);
+        const M = this.normDeg(357.52772 + 35999.050340 * T - 0.0001603 * T * T - (T * T * T) / 300000.0);
+        const Mp = this.normDeg(134.96298 + 477198.867398 * T + 0.0086972 * T * T + (T * T * T) / 56250.0);
+        const F = this.normDeg(93.27191 + 483202.017538 * T - 0.0036825 * T * T + (T * T * T) / 327270.0);
+        const Om = this.normDeg(125.04452 - 1934.136261 * T + 0.0020708 * T * T + (T * T * T) / 450000.0);
+
+        const r = (x) => this.toRad(x);
+        // Nutation in longitude (0.0001 arcsec)
+        const dPsiArcSec = (
+          (-171996 - 174.2 * T) * Math.sin(r(Om)) +
+          (-13187 - 1.6 * T) * Math.sin(r(2 * (-D + F + Om))) +
+          (-2274 - 0.2 * T) * Math.sin(r(2 * (F + Om))) +
+          (2062 + 0.2 * T) * Math.sin(r(2 * Om)) +
+          (1426 - 3.4 * T) * Math.sin(r(M)) +
+          (712 + 0.1 * T) * Math.sin(r(Mp)) +
+          (-517 + 1.2 * T) * Math.sin(r(M + 2 * (-D + F + Om))) +
+          (-386 - 0.4 * T) * Math.sin(r(2 * F + Om)) -
+          301 * Math.sin(r(Mp + 2 * (F + Om))) +
+          (217 - 0.5 * T) * Math.sin(r(-M + 2 * (-D + F + Om))) -
+          158 * Math.sin(r(-2 * D + Mp)) +
+          (129 + 0.1 * T) * Math.sin(r(2 * (-D + F) + Om)) +
+          123 * Math.sin(r(-Mp + 2 * (F + Om))) +
+          63 * Math.sin(r(2 * D)) +
+          (63 + 0.1 * T) * Math.sin(r(Mp + Om)) -
+          59 * Math.sin(r(2 * D - Mp + 2 * (F + Om))) -
+          (58 - 0.1 * T) * Math.sin(r(-Mp + Om)) -
+          51 * Math.sin(r(Mp + 2 * F + Om))
+        ) * 0.0001;
+
+        // Nutation in obliquity (0.0001 arcsec)
+        const dEpsArcSec = (
+          (92025 + 8.9 * T) * Math.cos(r(Om)) +
+          (5736 - 3.1 * T) * Math.cos(r(2 * (-D + F + Om))) +
+          (977 - 0.5 * T) * Math.cos(r(2 * (F + Om))) +
+          (-895 + 0.5 * T) * Math.cos(r(2 * Om)) +
+          (54 - 0.1 * T) * Math.cos(r(M)) -
+          7 * Math.cos(r(Mp)) +
+          (224 - 0.6 * T) * Math.cos(r(M + 2 * (-D + F + Om))) +
+          200 * Math.cos(r(2 * F + Om)) +
+          (129 - 0.1 * T) * Math.cos(r(Mp + 2 * (F + Om))) +
+          (-95 + 0.3 * T) * Math.cos(r(-M + 2 * (-D + F + Om)))
+        ) * 0.0001;
+
+        const eps0 = 23.43929111 - (46.8150 * T + 0.00059 * T * T - 0.001813 * T * T * T) / 3600.0;
+        const nutationLong = dPsiArcSec / 3600.0;
+        const nutationObl = dEpsArcSec / 3600.0;
+        const trueEps = eps0 + nutationObl;
+
+        return { eps0, trueEps, nutationLong, nutationObl };
+      }
+
+      static getLahiriAyanamsa(jd) {
+        // IAU 1976 Precession + Nutation (Chitrapaksha / Swiss Ephemeris Lahiri)
+        const jdTT = jd + this.getDeltaTDays(jd);
+        const T = (jdTT - 2451545.0) / 36525.0;
+        const prec = (5029.0966 * T + 1.11113 * T * T - 0.000006 * T * T * T) / 3600.0;
+        const { nutationLong } = this.getNutationAndObliquity(jdTT);
+        // Lahiri at J2000.0 (2451545.0) mean ayanamsa = 23° 51' 25.5324" = 23.85709233°
+        return 23.85709233 + prec + nutationLong;
       }
 
       static solveKepler(M_deg, e) {
         const M = this.toRad(this.normDeg(M_deg));
-        let E = M;
-        for (let i = 0; i < 20; i++) {
+        let E = M + e * Math.sin(M) * (1.0 + e * Math.cos(M));
+        for (let i = 0; i < 25; i++) {
           const denom = 1.0 - e * Math.cos(E);
-          if (Math.abs(denom) < 1e-6) break;
+          if (Math.abs(denom) < 1e-12) break;
           const delta = (E - e * Math.sin(E) - M) / denom;
           E -= delta;
-          if (Math.abs(delta) < 1e-9) break;
+          if (Math.abs(delta) < 1e-12) break;
         }
-        const nu = 2.0 * Math.atan2(Math.sqrt(Math.max(0, 1.0 + e)) * Math.sin(E / 2.0), Math.sqrt(Math.max(0, 1.0 - e)) * Math.cos(E / 2.0));
-        return this.normDeg(this.toDeg(nu));
+        const nu = 2.0 * Math.atan2(
+          Math.sqrt(Math.max(0, 1.0 + e)) * Math.sin(E / 2.0),
+          Math.sqrt(Math.max(0, 1.0 - e)) * Math.cos(E / 2.0)
+        );
+        return { nuDeg: this.normDeg(this.toDeg(nu)), E };
+      }
+
+      static getHelioCoords(planetKey, jdTT) {
+        const T = (jdTT - 2451545.0) / 36525.0;
+        const r = (d) => this.toRad(d);
+
+        // J2000 Heliocentric J2000-ecliptic orbital elements (JPL / Meeus VSOP87 fit)
+        const elems = {
+          Earth:   { a: 1.00000261, e: 0.01671123 - 0.00004392 * T, I: 0.00005, L: 100.46645683 + 36000.76982779 * T, lp: 102.93734808 + 1.7195366 * T, om: 0.0 },
+          Mercury: { a: 0.38709927, e: 0.20563593 + 0.00001906 * T, I: 7.00497902 - 0.00594749 * T, L: 252.25090552 + 149474.0722491 * T, lp: 77.45611904 + 1.5564776 * T, om: 48.33089304 + 1.1861883 * T },
+          Venus:   { a: 0.72333566, e: 0.00677672 - 0.00004107 * T, I: 3.39467605 - 0.00078890 * T, L: 181.97980085 + 58519.2130302 * T, lp: 131.56370300 + 1.4022288 * T, om: 76.67992019 + 0.9011206 * T },
+          Mars:    { a: 1.52371034, e: 0.09339410 + 0.00007882 * T, I: 1.84969142 - 0.00813131 * T, L: 355.43299958 + 19141.6964471 * T, lp: 336.06023395 + 1.8410449 * T, om: 49.55809321 + 0.7720959 * T },
+          Jupiter: { a: 5.20288700, e: 0.04838624 - 0.00013253 * T, I: 1.30439695 - 0.00183714 * T, L: 34.35151874 + 3036.3027748 * T, lp: 14.33120687 + 1.6126352 * T, om: 100.46440702 + 1.0209774 * T },
+          Saturn:  { a: 9.53667594, e: 0.05386179 - 0.00050991 * T, I: 2.48599187 + 0.00193609 * T, L: 50.07744430 + 1223.5110686 * T, lp: 93.05723748 + 1.9637613 * T, om: 113.66550252 + 0.8770880 * T }
+        };
+
+        const el = elems[planetKey];
+        const M_earth = this.normDeg(357.52911 + 35999.05029 * T);
+        const M_jup = this.normDeg(20.0202 + 3034.6962 * T);
+        const M_sat = this.normDeg(317.0207 + 1222.1138 * T);
+        const M_mars = this.normDeg(19.3730 + 19139.8585 * T);
+        const M_ven = this.normDeg(50.4161 + 58517.8039 * T);
+
+        let dL = 0.0;
+        let dr = 0.0;
+
+        // Major mutual gravitational perturbations (VSOP87 / Meeus Ch. 32/33)
+        if (planetKey === 'Jupiter') {
+          dL = -0.332 * Math.sin(r(2 * M_jup - 5 * M_sat - 67.6))
+             - 0.056 * Math.sin(r(2 * M_jup - 2 * M_sat + 21.0))
+             + 0.042 * Math.sin(r(3 * M_jup - 5 * M_sat + 21.0))
+             - 0.036 * Math.sin(r(M_jup - 2 * M_sat))
+             + 0.022 * Math.cos(r(M_jup - M_sat))
+             + 0.023 * Math.sin(r(2 * M_jup - 3 * M_sat + 52.0))
+             - 0.016 * Math.sin(r(M_jup - 5 * M_sat - 69.0));
+          dr = -0.00014 * Math.cos(r(M_jup - M_sat)) + 0.00030 * Math.cos(r(2 * M_jup - 2 * M_sat - 2.0));
+        } else if (planetKey === 'Saturn') {
+          dL = +0.812 * Math.sin(r(2 * M_jup - 5 * M_sat - 67.6))
+             - 0.229 * Math.cos(r(2 * M_jup - 4 * M_sat - 2.0))
+             + 0.119 * Math.sin(r(M_jup - 2 * M_sat - 3.0))
+             + 0.046 * Math.sin(r(2 * M_jup - 6 * M_sat - 69.0))
+             + 0.014 * Math.sin(r(M_jup - 3 * M_sat + 32.0));
+          dr = -0.0030 * Math.cos(r(M_jup - M_sat)) + 0.0012 * Math.sin(r(2 * M_jup - 4 * M_sat - 2.0));
+        } else if (planetKey === 'Mars') {
+          dL = -0.0071 * Math.cos(r(M_mars - 2 * M_earth))
+             - 0.0067 * Math.cos(r(2 * M_mars - 2 * M_earth))
+             + 0.0052 * Math.sin(r(2 * M_mars - 2 * M_earth))
+             - 0.0051 * Math.cos(r(M_mars - 2 * M_jup))
+             + 0.0040 * Math.sin(r(M_mars - 2 * M_jup))
+             - 0.0036 * Math.sin(r(M_mars - M_earth))
+             + 0.0030 * Math.cos(r(M_mars - M_earth));
+        } else if (planetKey === 'Venus') {
+          dL = +0.0031 * Math.cos(r(2 * M_earth - 2 * M_ven))
+             + 0.0027 * Math.sin(r(2 * M_earth - 2 * M_ven))
+             - 0.0021 * Math.cos(r(3 * M_earth - 3 * M_ven));
+        } else if (planetKey === 'Mercury') {
+          dL = +0.0020 * Math.cos(r(2 * M_ven - M_earth));
+        }
+
+        const M = this.normDeg(el.L + dL - el.lp);
+        const { nuDeg } = this.solveKepler(M, el.e);
+        const radDist = el.a * (1.0 - el.e * el.e) / (1.0 + el.e * Math.cos(r(nuDeg))) + dr;
+        const u = r(this.normDeg(nuDeg + el.lp - el.om));
+        const omRad = r(el.om);
+        const incRad = r(el.I);
+
+        const x = radDist * (Math.cos(omRad) * Math.cos(u) - Math.sin(omRad) * Math.sin(u) * Math.cos(incRad));
+        const y = radDist * (Math.sin(omRad) * Math.cos(u) + Math.cos(omRad) * Math.sin(u) * Math.cos(incRad));
+        const z = radDist * (Math.sin(u) * Math.sin(incRad));
+
+        return { x, y, z, r: radDist, meanLong: this.normDeg(el.L + dL) };
       }
 
       static calculateSingleSnapshot(jd, lat, lon) {
-        const T = (jd - 2451545.0) / 36525.0;
-        const d = jd - 2451545.0;
-        const eps0 = 23.4392911 - 0.0130042 * T;
-        const eps = this.toRad(eps0);
+        const jdTT = jd + this.getDeltaTDays(jd);
+        const T = (jdTT - 2451545.0) / 36525.0;
+        const nut = this.getNutationAndObliquity(jdTT);
+        const eps = this.toRad(nut.trueEps);
+        const r = (d) => this.toRad(d);
 
-        const L_sun_mean = this.normDeg(280.46646 + 36000.76983 * T);
-        const M_sun = this.normDeg(357.52911 + 35999.05029 * T);
-        const C_sun = (1.914602 - 0.004817 * T) * Math.sin(this.toRad(M_sun))
-                    + (0.019993 - 0.000101 * T) * Math.sin(this.toRad(2 * M_sun))
-                    + 0.000289 * Math.sin(this.toRad(3 * M_sun));
-        const sunSayana = this.normDeg(L_sun_mean + C_sun);
-        const R_earth = 1.00014061 - 0.01670862 * Math.cos(this.toRad(M_sun));
-        const earthL = this.normDeg(sunSayana + 180.0);
+        // 1. Earth & Apparent Geocentric Sun (Meeus Ch. 25 + Nutation + Aberration)
+        const earth = this.getHelioCoords('Earth', jdTT);
+        const omegaMoon = this.normDeg(125.04452 - 1934.136261 * T);
+        const sunGeom = this.normDeg(this.toDeg(Math.atan2(-earth.y, -earth.x)));
+        const sunSayana = this.normDeg(sunGeom + nut.nutationLong - 0.00569 - 0.00478 * Math.sin(r(omegaMoon)));
 
-        const Lp = this.normDeg(218.3164477 + 481267.88123421 * T);
-        const D = this.normDeg(297.8501921 + 445267.1114034 * T);
-        const M_moon = this.normDeg(134.9633964 + 477198.8675055 * T);
-        const F = this.normDeg(93.2720950 + 483202.0175233 * T);
+        // 2. High-Precision Geocentric Moon (Meeus Ch. 47 ELP-2000/82 periodic series + Nutation)
+        const Lp = this.normDeg(218.3164477 + 481267.88123421 * T - 0.0015786 * T * T + (T * T * T) / 538841.0 - (T * T * T * T) / 65194000.0);
+        const D = this.normDeg(297.8501921 + 445267.1114034 * T - 0.0018819 * T * T + (T * T * T) / 545868.0 - (T * T * T * T) / 113065000.0);
+        const M = this.normDeg(357.5291092 + 35999.0502909 * T - 0.0001536 * T * T + (T * T * T) / 24490000.0);
+        const Mp = this.normDeg(134.9633964 + 477198.8675055 * T + 0.0087414 * T * T + (T * T * T) / 69699.0 - (T * T * T * T) / 14712000.0);
+        const F = this.normDeg(93.2720950 + 483202.0175233 * T - 0.0036539 * T * T - (T * T * T) / 3526000.0 + (T * T * T * T) / 863310000.0);
+        const A1 = this.normDeg(119.75 + 131.849 * T);
+        const A2 = this.normDeg(53.09 + 479264.290 * T);
+        const E = 1.0 - 0.002516 * T - 0.0000074 * T * T;
+        const E2 = E * E;
 
-        let moonSayana = Lp
-          + 6.288774 * Math.sin(this.toRad(M_moon))
-          + 1.274027 * Math.sin(this.toRad(2 * D - M_moon))
-          + 0.658309 * Math.sin(this.toRad(2 * D))
-          + 0.213618 * Math.sin(this.toRad(2 * M_moon))
-          - 0.185116 * Math.sin(this.toRad(M_sun))
-          - 0.114332 * Math.sin(this.toRad(2 * F))
-          + 0.058793 * Math.sin(this.toRad(2 * D - 2 * M_moon))
-          + 0.057066 * Math.sin(this.toRad(2 * D - M_sun - M_moon))
-          + 0.053322 * Math.sin(this.toRad(2 * D + M_moon))
-          + 0.046153 * Math.sin(this.toRad(2 * D - M_sun));
-        moonSayana = this.normDeg(moonSayana);
+        const moonTerms = [
+          [0, 0, 1, 0, 6288774], [2, 0, -1, 0, 1274027], [2, 0, 0, 0, 658314], [0, 0, 2, 0, 213618],
+          [0, 1, 0, 0, -185116 * E], [0, 0, 0, 2, -114332], [2, 0, -2, 0, 58793], [2, -1, -1, 0, 57066 * E],
+          [2, 0, 1, 0, 53322], [2, -1, 0, 0, 45758 * E], [0, 1, -1, 0, -40923 * E], [1, 0, 0, 0, -34720],
+          [0, 1, 1, 0, -30383 * E], [2, 0, 0, -2, 15327], [0, 0, 1, 2, -12528], [0, 0, 1, -2, 10980],
+          [4, 0, -1, 0, 10675], [0, 0, 3, 0, 10034], [4, 0, -2, 0, 8548], [2, 1, -1, 0, -7888 * E],
+          [2, 1, 0, 0, -6766 * E], [1, 0, -1, 0, -5163], [1, 1, 0, 0, 4987 * E], [2, -1, 1, 0, 4036 * E],
+          [2, 0, 2, 0, 3994], [4, 0, 0, 0, 3861], [2, 0, -3, 0, 3665], [0, 1, -2, 0, -2689 * E],
+          [2, 0, -1, 2, -2602], [2, -1, -2, 0, 2390 * E], [1, 0, 1, 0, -2348], [2, -2, 0, 0, 2236 * E2],
+          [0, 1, 2, 0, -2120 * E], [0, 2, 0, 0, -2069 * E2], [2, -2, -1, 0, 2048 * E2], [2, 0, 1, -2, -1773],
+          [2, 0, 0, 2, -1595], [4, -1, -1, 0, 1215 * E], [0, 0, 2, 2, -1110], [3, 0, -1, 0, -892],
+          [2, 1, 1, 0, -810 * E], [4, -1, -2, 0, 759 * E], [0, 2, -1, 0, -713 * E2], [2, 2, -1, 0, -700 * E2],
+          [2, 1, -2, 0, 691 * E], [2, -1, 0, -2, 596 * E], [4, 0, 1, 0, 549], [0, 0, 4, 0, 537],
+          [4, -1, 0, 0, 520 * E], [1, 0, -2, 0, -487], [2, 1, 0, -2, -399 * E], [0, 0, 2, -2, -381],
+          [1, 1, 1, 0, 351 * E], [3, 0, -2, 0, -340], [4, 0, -3, 0, 330], [2, -1, 2, 0, 327 * E],
+          [0, 2, 1, 0, -323 * E2], [1, 1, -1, 0, 299 * E], [2, 0, 3, 0, 294]
+        ];
 
-        const planetsData = {
-          Kuja: { a: 1.523679, e: 0.093405, I: 1.8497, L: 355.433 + 19140.299 * T, longPeri: 336.060 + 1.841 * T, node: 49.558 + 0.772 * T },
-          Budha: { a: 0.3870989, e: 0.2056306, I: 7.00487, L: 252.25091 + 149472.67411 * T, longPeri: 77.45645 + 1.55648 * T, node: 48.33167 + 1.18619 * T },
-          Guru: { a: 5.2033630, e: 0.0483927, I: 1.30530, L: 34.40438 + 3034.74612 * T, longPeri: 14.75385 + 1.61933 * T, node: 100.55615 + 1.21172 * T },
-          Sukra: { a: 0.7233320, e: 0.0067732, I: 3.39471, L: 181.97973 + 58517.81538 * T, longPeri: 131.53298 + 1.25333 * T, node: 76.68069 + 0.90112 * T },
-          Shani: { a: 9.5370703, e: 0.0541506, I: 2.48446, L: 49.94424 + 1222.49362 * T, longPeri: 92.43194 + 1.96377 * T, node: 113.66340 + 0.87420 * T }
+        let sumL = 0.0;
+        for (let i = 0; i < moonTerms.length; i++) {
+          const [cD, cM, cMp, cF, coeff] = moonTerms[i];
+          const arg = r(cD * D + cM * M + cMp * Mp + cF * F);
+          sumL += coeff * Math.sin(arg);
+        }
+        sumL += 3958 * Math.sin(r(A1)) + 1962 * Math.sin(r(Lp - F)) + 318 * Math.sin(r(A2));
+        const moonSayana = this.normDeg(Lp + (sumL / 1000000.0) + nut.nutationLong);
+
+        // 3. Heliocentric-to-Geocentric with Light-Time Iteration + Nutation
+        const computeGeoPlanet = (pKey) => {
+          let pHelio = this.getHelioCoords(pKey, jdTT);
+          let dx = pHelio.x - earth.x;
+          let dy = pHelio.y - earth.y;
+          let dz = pHelio.z - earth.z;
+          let distAU = Math.sqrt(dx * dx + dy * dy + dz * dz);
+          // Light-time correction (0.0057755183 days per AU)
+          const tauDays = 0.0057755183 * distAU;
+          pHelio = this.getHelioCoords(pKey, jdTT - tauDays);
+          dx = pHelio.x - earth.x;
+          dy = pHelio.y - earth.y;
+          dz = pHelio.z - earth.z;
+          const geoLong = this.normDeg(this.toDeg(Math.atan2(dy, dx)) + nut.nutationLong);
+          return { geoLong, meanLong: pHelio.meanLong };
         };
 
-        const helioToGeo = (elem) => {
-          const M = this.normDeg(elem.L - elem.longPeri);
-          const nu = this.solveKepler(M, elem.e);
-          const r = elem.a * (1.0 - elem.e * elem.e) / (1.0 + elem.e * Math.cos(this.toRad(nu)));
-          const u = this.toRad(this.normDeg(nu + elem.longPeri - elem.node));
-          const nodeRad = this.toRad(elem.node);
-          const incRad = this.toRad(elem.I);
+        const budhaGeo = computeGeoPlanet('Mercury');
+        const sukraGeo = computeGeoPlanet('Venus');
+        const kujaGeo = computeGeoPlanet('Mars');
+        const guruGeo = computeGeoPlanet('Jupiter');
+        const shaniGeo = computeGeoPlanet('Saturn');
 
-          const x_h = r * (Math.cos(nodeRad) * Math.cos(u) - Math.sin(nodeRad) * Math.sin(u) * Math.cos(incRad));
-          const y_h = r * (Math.sin(nodeRad) * Math.cos(u) + Math.cos(nodeRad) * Math.sin(u) * Math.cos(incRad));
-
-          const x_e = R_earth * Math.cos(this.toRad(earthL));
-          const y_e = R_earth * Math.sin(this.toRad(earthL));
-
-          const X = x_h - x_e;
-          const Y = y_h - y_e;
-          return {
-            geoLong: this.normDeg(this.toDeg(Math.atan2(Y, X))),
-            meanAnomaly: M,
-            trueAnomaly: nu
-          };
-        };
-
-        const kujaRes = helioToGeo(planetsData.Kuja);
-        let kujaSayana = kujaRes.geoLong;
-        const M_mars = this.toRad(kujaRes.meanAnomaly);
-        const M_sun_rad = this.toRad(M_sun);
-        const kujaCorr = -0.018 * Math.sin(M_mars) - 0.045 * Math.cos(M_mars) + 0.025 * Math.sin(M_sun_rad);
-        kujaSayana = this.normDeg(kujaSayana + kujaCorr);
-
-        const budhaRes = helioToGeo(planetsData.Budha);
-        const guruRes = helioToGeo(planetsData.Guru);
-        const sukraRes = helioToGeo(planetsData.Sukra);
-        const shaniRes = helioToGeo(planetsData.Shani);
-
-        const budhaSayana = budhaRes.geoLong;
-        const guruSayana = guruRes.geoLong;
-        const sukraSayana = sukraRes.geoLong;
-        let shaniSayana = this.normDeg(shaniRes.geoLong + 0.123);
-
-        const rahuSayana = this.normDeg(125.04452 - 1934.136261 * T + 0.0020708 * T * T);
+        // 4. Mean Rahu / Ketu (Swiss Ephemeris default Mean Node + Nutation)
+        const rahuSayana = this.normDeg(125.0445479 - 1934.1362891 * T + 0.0020754 * T * T + (T * T * T) / 467441.0 + nut.nutationLong);
         const ketuSayana = this.normDeg(rahuSayana + 180.0);
 
-        const gmst0 = this.normDeg(280.46061837 + 360.98564736629 * d + 0.000387933 * T * T);
-        const ramc = this.normDeg(gmst0 + lon);
+        // 5. Apparent Sidereal Time (GAST) -> RAMC -> True Sayana Lagna & MC
+        const dUT = jd - 2451545.0;
+        const TUT = dUT / 36525.0;
+        const gmst = this.normDeg(280.46061837 + 360.98564736629 * dUT + 0.000387933 * TUT * TUT - (TUT * TUT * TUT) / 38710000.0);
+        const gast = this.normDeg(gmst + nut.nutationLong * Math.cos(eps));
+        const ramc = this.normDeg(gast + lon);
         const ramcRad = this.toRad(ramc);
         const phi = this.toRad(lat);
 
@@ -1047,27 +1237,39 @@
         const mcSayana = this.normDeg(this.toDeg(Math.atan2(mcY, mcX)));
 
         return {
-          sunSayana, moonSayana, kujaSayana, budhaSayana,
-          guruSayana, sukraSayana, shaniSayana, rahuSayana, ketuSayana,
-          lagnaSayana, mcSayana, eps0,
+          sunSayana,
+          moonSayana,
+          kujaSayana: kujaGeo.geoLong,
+          budhaSayana: budhaGeo.geoLong,
+          guruSayana: guruGeo.geoLong,
+          sukraSayana: sukraGeo.geoLong,
+          shaniSayana: shaniGeo.geoLong,
+          rahuSayana,
+          ketuSayana,
+          lagnaSayana,
+          mcSayana,
+          eps0: nut.trueEps,
           helioMeanLongs: {
-            Kuja: this.normDeg(planetsData.Kuja.L),
-            Budha: this.normDeg(planetsData.Budha.L),
-            Guru: this.normDeg(planetsData.Guru.L),
-            Sukra: this.normDeg(planetsData.Sukra.L),
-            Shani: this.normDeg(planetsData.Shani.L)
+            Kuja: kujaGeo.meanLong,
+            Budha: budhaGeo.meanLong,
+            Guru: guruGeo.meanLong,
+            Sukra: sukraGeo.meanLong,
+            Shani: shaniGeo.meanLong
           }
         };
       }
 
       static calculateAscendantOnly(jd, lat, lon) {
-        const T = (jd - 2451545.0) / 36525.0;
-        const d = jd - 2451545.0;
-        const eps0 = 23.4392911 - 0.0130042 * T;
-        const eps = this.toRad(eps0);
+        // Returns Sayana Ascendant in degrees (so caller can apply ayanamsa once)
+        const jdTT = jd + this.getDeltaTDays(jd);
+        const nut = this.getNutationAndObliquity(jdTT);
+        const eps = this.toRad(nut.trueEps);
 
-        const gmst0 = this.normDeg(280.46061837 + 360.98564736629 * d + 0.000387933 * T * T);
-        const ramc = this.normDeg(gmst0 + lon);
+        const dUT = jd - 2451545.0;
+        const TUT = dUT / 36525.0;
+        const gmst = this.normDeg(280.46061837 + 360.98564736629 * dUT + 0.000387933 * TUT * TUT - (TUT * TUT * TUT) / 38710000.0);
+        const gast = this.normDeg(gmst + nut.nutationLong * Math.cos(eps));
+        const ramc = this.normDeg(gast + lon);
         const ramcRad = this.toRad(ramc);
         const phi = this.toRad(lat);
 
@@ -1075,9 +1277,7 @@
         const cosRamc = Math.cos(ramcRad);
         const ascY = cosRamc;
         const ascX = -(sinRamc * Math.cos(eps) + Math.tan(phi) * Math.sin(eps));
-        const lagnaSayana = this.normDeg(this.toDeg(Math.atan2(ascY, ascX)));
-        const ayanamsa = this.getLahiriAyanamsa(jd);
-        return this.normDeg(lagnaSayana - ayanamsa);
+        return this.normDeg(this.toDeg(Math.atan2(ascY, ascX)));
       }
 
       // ವೈದಿಕ ಸೂರ್ಯೋದಯ / ಸೂರ್ಯಾಸ್ತ (Sun Center: 0.0° zenith refraction for Vedic Kaala Bala)
@@ -1115,10 +1315,10 @@
         const phi = this.toRad(lat);
         let riseUtc = 6.0 - (lon / 15.0);
         let setUtc = 18.0 - (lon / 15.0);
-        for (let iter = 0; iter < 2; iter++) {
+        for (let iter = 0; iter < 3; iter++) {
           const jdRise = jd0 + riseUtc / 24.0;
           const snapRise = this.calculateSingleSnapshot(jdRise, lat, lon);
-          const sinDec = Math.sin(this.toRad(23.439)) * Math.sin(this.toRad(snapRise.sunSayana));
+          const sinDec = Math.sin(this.toRad(snapRise.eps0)) * Math.sin(this.toRad(snapRise.sunSayana));
           let decRise = Math.asin(Math.max(-1, Math.min(1, sinDec)));
           
           let cosH0Rise = (Math.sin(this.toRad(-0.8333)) - Math.sin(phi) * Math.sin(decRise)) / (Math.cos(phi) * Math.cos(decRise) || 1e-6);
@@ -1129,7 +1329,7 @@
 
           const jdSet = jd0 + setUtc / 24.0;
           const snapSet = this.calculateSingleSnapshot(jdSet, lat, lon);
-          const sinDecSet = Math.sin(this.toRad(23.439)) * Math.sin(this.toRad(snapSet.sunSayana));
+          const sinDecSet = Math.sin(this.toRad(snapSet.eps0)) * Math.sin(this.toRad(snapSet.sunSayana));
           let decSet = Math.asin(Math.max(-1, Math.min(1, sinDecSet)));
 
           let cosH0Set = (Math.sin(this.toRad(-0.8333)) - Math.sin(phi) * Math.sin(decSet)) / (Math.cos(phi) * Math.cos(decSet) || 1e-6);
@@ -1156,22 +1356,27 @@
           let dinamana = (ss >= sr) ? (ss - sr) : (ss + 24 - sr);
           let ratrimana = 24.0 - dinamana;
 
-          const mandiDayParts = [26, 22, 18, 14, 10, 6, 6.068];
-          const mandiNightParts = [10, 6, 2, 26, 22, 18, 14];
+          // BPHS 8-part Saturn segment (in 1/8ths of Dinamana/Ratrimana):
+          // Day Saturn segment index (0-based): Sun=6, Mon=5, Tue=4, Wed=3, Thu=2, Fri=1, Sat=0
+          // Night Saturn segment index (0-based): Sun=2, Mon=1, Tue=0, Wed=6, Thu=5, Fri=4, Sat=3
+          const satDaySegIdx = [6, 5, 4, 3, 2, 1, 0];
+          const satNightSegIdx = [2, 1, 0, 6, 5, 4, 3];
 
-          const gulikaDayParts = [22, 18, 14, 10, 6, 2, 4.145];
-          const gulikaNightParts = [6, 2, 26, 22, 18, 14, 10];
-
-          let mandiHourLocal = 0;
           let gulikaHourLocal = 0;
+          let mandiHourLocal = 0;
 
           if (isDayBirth) {
-            mandiHourLocal = sr + (mandiDayParts[vaaraIdx] / 30.0) * dinamana;
-            gulikaHourLocal = sr + (gulikaDayParts[vaaraIdx] / 30.0) * dinamana;
+            const segDur = dinamana / 8.0;
+            const segStart = sr + satDaySegIdx[vaaraIdx] * segDur;
+            // Gulika rises at start of Saturn's segment; Mandi rises at middle of Saturn's segment (Swiss/Devaguru standard)
+            gulikaHourLocal = segStart;
+            mandiHourLocal = segStart + 0.5 * segDur;
           } else {
             let nightStart = (decHourLocal < sr) ? (ss - 24) : ss;
-            mandiHourLocal = nightStart + (mandiNightParts[vaaraIdx] / 30.0) * ratrimana;
-            gulikaHourLocal = nightStart + (gulikaNightParts[vaaraIdx] / 30.0) * ratrimana;
+            const segDur = ratrimana / 8.0;
+            const segStart = nightStart + satNightSegIdx[vaaraIdx] * segDur;
+            gulikaHourLocal = segStart;
+            mandiHourLocal = segStart + 0.5 * segDur;
           }
 
           const jdMandi = this.getJulianDay(yr, mo, dy, mandiHourLocal - 5.5);
@@ -2911,7 +3116,7 @@
 
         textBox.value = [
           `ॐ VEDA ASTROLIGHT — ಜಾತಕ & ಗ್ರಹ ಸಮಯ ವರದಿ`,
-          `Astrologer: Satyabodha Nagendra  | 7349577177`,
+          `ಜ್ಯೋತಿಷಿ: ಸತ್ಯಬೋಧ ನಾಗೇಂದ್ರ | ಸಂಪರ್ಕ: 7349577177`,
           `==================================================`,
           `ಹೆಸರು / ಪ್ರಶ್ನ: ${c.name}`,
           `ದಿನಾಂಕ & ಸಮಯ: ${c.dateStr} | ${c.timeStr}`,
