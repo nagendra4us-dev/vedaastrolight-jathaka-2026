@@ -507,7 +507,7 @@
                   <th class="py-1.5 px-1 text-center font-mono">ಅಧಿಪತಿ ಬಲ</th>
                   <th class="py-1.5 px-1 text-center font-mono">ದಿಗ್ಬಲ</th>
                   <th class="py-1.5 px-1 text-center font-mono">ದೃಗ್ಬಲ</th>
-                  <th class="py-1.5 px-1.5 text-center font-mono font-bold">ವಿರೂಪ (ರೂಪ)</th>
+                  <th class="py-1.5 px-1.5 text-center font-mono font-bold">ವಿರೂಪ (ಪ್ರಾಬಲ್ಯ)</th>
                 </tr>
               </thead>
               <tbody id="bhavaBalaTableBody" class="divide-y divide-emerald-50 text-gray-900"></tbody>
@@ -2130,6 +2130,12 @@
           });
         }
 
+        const sortedBhavas = [...bhavaBalas].sort((a, b) => b.totalVirupa - a.totalVirupa);
+        sortedBhavas.forEach((item, idx) => {
+          const target = bhavaBalas.find(x => x.bhavaNum === item.bhavaNum);
+          if (target) target.rank = idx + 1;
+        });
+
         const vimDignityPoints = {
           MOOLATRIKONA: 20, SWAKSHETRA: 20, ADHIMITRA: 18,
           MITRA: 15, SAMA: 10, SHATRU: 7, ADHISHATRU: 5
@@ -2888,17 +2894,28 @@
       }
 
       if (sb && bhavaBody) {
-        bhavaBody.innerHTML = sb.bhavaBalas.map(bh => `
-          <tr class="hover:bg-emerald-50/40 transition">
-            <td class="py-1.5 px-1.5 font-bold text-emerald-950 whitespace-nowrap">${bh.bhavaNum}ನೇ ಭಾವ</td>
-            <td class="py-1.5 px-1 font-mono text-[10px] text-gray-700 whitespace-nowrap">${format360Deg(bh.cuspDeg)}</td>
-            <td class="py-1.5 px-1 font-semibold text-emerald-900 whitespace-nowrap">${bh.lordKn}</td>
-            <td class="py-1.5 px-1 text-center font-mono">${bh.adhipatiBala.toFixed(1)}</td>
-            <td class="py-1.5 px-1 text-center font-mono">${bh.bhavaDigBala.toFixed(1)}</td>
-            <td class="py-1.5 px-1 text-center font-mono">${bh.bhavaDrikBala.toFixed(1)}</td>
-            <td class="py-1.5 px-1.5 text-center font-mono font-bold text-emerald-950 whitespace-nowrap">${bh.totalVirupa.toFixed(1)} (${bh.totalRupas.toFixed(2)})</td>
-          </tr>
-        `).join('');
+        bhavaBody.innerHTML = sb.bhavaBalas.map(bh => {
+          const rowColor = bh.rank <= 4
+            ? 'bg-emerald-100/80 text-emerald-950'
+            : (bh.rank <= 8 ? 'bg-amber-100/75 text-amber-950' : 'bg-rose-100/80 text-rose-950');
+          const badgeColor = bh.rank <= 4
+            ? 'bg-emerald-700 text-white'
+            : (bh.rank <= 8 ? 'bg-amber-600 text-white' : 'bg-rose-700 text-white');
+
+          return `
+            <tr class="${rowColor} transition">
+              <td class="py-1.5 px-1.5 font-bold whitespace-nowrap">${bh.bhavaNum}ನೇ ಭಾವ</td>
+              <td class="py-1.5 px-1 font-mono text-[10px] whitespace-nowrap">${format360Deg(bh.cuspDeg)}</td>
+              <td class="py-1.5 px-1 font-semibold whitespace-nowrap">${bh.lordKn}</td>
+              <td class="py-1.5 px-1 text-center font-mono">${bh.adhipatiBala.toFixed(1)}</td>
+              <td class="py-1.5 px-1 text-center font-mono">${bh.bhavaDigBala.toFixed(1)}</td>
+              <td class="py-1.5 px-1 text-center font-mono">${bh.bhavaDrikBala.toFixed(1)}</td>
+              <td class="py-1.5 px-1.5 text-center font-mono font-bold whitespace-nowrap">
+                ${bh.totalVirupa.toFixed(1)} <span class="ml-1 px-1.5 py-0.5 rounded-full text-[9px] ${badgeColor}">#${bh.rank}</span>
+              </td>
+            </tr>
+          `;
+        }).join('');
       }
 
       if (sb && vimBody) {
