@@ -83,6 +83,32 @@
       -webkit-overflow-scrolling: touch;
       touch-action: pan-x pan-y;
     }
+    /* Large Text Mode: scales table & reading content without breaking header/card alignment */
+    body.large-text-mode main table {
+      font-size: 0.95rem !important;
+      line-height: 1.5 !important;
+    }
+    body.large-text-mode main table th {
+      font-size: 0.875rem !important;
+      padding-top: 0.6rem !important;
+      padding-bottom: 0.6rem !important;
+    }
+    body.large-text-mode main table td {
+      font-size: 0.95rem !important;
+      padding-top: 0.55rem !important;
+      padding-bottom: 0.55rem !important;
+    }
+    body.large-text-mode main p,
+    body.large-text-mode main textarea,
+    body.large-text-mode #lordshipGrid h4,
+    body.large-text-mode #dietGrid h4,
+    body.large-text-mode #healthCrossGrid p {
+      font-size: 1rem !important;
+      line-height: 1.6 !important;
+    }
+    body.large-text-mode main h3 {
+      font-size: 1.1rem !important;
+    }
     @media print {
       .no-print { display: none !important; }
       body { background: white !important; color: black !important; }
@@ -138,8 +164,13 @@
         </div>
       </div>
 
-      <!-- Action Buttons: Save, Open -->
-      <div class="flex items-center gap-2">
+      <!-- Action Buttons: Large Text Toggle, Save, Open -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" id="largeTextToggleBtn" onclick="toggleLargeTextMode()" title="ಕಣ್ಣಿಗೆ ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣಲು ದೊಡ್ಡ ಅಕ್ಷರಗಳ ಮೋಡ್ ಆನ್/ಆಫ್ ಮಾಡಿ" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold rounded-xl border border-amber-300 text-amber-950 bg-amber-50 hover:bg-amber-100 active:bg-amber-200 transition shadow-xs cursor-pointer">
+          <span>Aa</span>
+          <span id="largeTextBtnLabel">ದೊಡ್ಡ ಅಕ್ಷರ</span>
+        </button>
+
         <button onclick="instantSaveChart()" title="ಪ್ರಸ್ತುತ ಜಾತಕವನ್ನು ತಕ್ಷಣವೇ ಉಳಿಸಿ" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-emerald-300 text-emerald-900 bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 transition shadow-xs cursor-pointer">
           <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
           <span>Save</span>
@@ -294,19 +325,19 @@
       <!-- Clean Graha Sphuta Table -->
       <section class="bg-white rounded-2xl border border-emerald-100 shadow-xs overflow-hidden max-w-3xl mx-auto w-full">
         <div class="px-3.5 py-2.5 bg-emerald-50/70 border-b border-emerald-100 flex items-center justify-between">
-          <h3 class="text-xs sm:text-sm font-bold text-emerald-950 flex items-center gap-2">
+          <h3 class="text-sm sm:text-base font-bold text-emerald-950 flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-700"></span>
             ಗ್ರಹಸ್ಪುಟ (Graha Sphuta & Jaimini Karakas)
           </h3>
         </div>
         <div class="mobile-scroll-x custom-scrollbar">
-          <table class="w-full text-left border-collapse text-xs">
+          <table class="w-full text-left border-collapse text-sm">
             <thead>
-              <tr class="bg-emerald-900 text-white text-[11px] font-semibold">
-                <th class="py-2 px-3">ಗ್ರಹ</th>
-                <th class="py-2 px-3 font-mono">ನಿರಯಣ ಸ್ಪುಟ</th>
-                <th class="py-2 px-3">ರಾಶಿ & ಡಿಗ್ರಿ</th>
-                <th class="py-2 px-3">ನಕ್ಷತ್ರ & ಪಾದ</th>
+              <tr class="bg-emerald-900 text-white text-xs font-semibold">
+                <th class="py-2.5 px-3">ಗ್ರಹ</th>
+                <th class="py-2.5 px-3 font-mono">ನಿರಯಣ ಸ್ಪುಟ</th>
+                <th class="py-2.5 px-3">ರಾಶಿ & ಡಿಗ್ರಿ</th>
+                <th class="py-2.5 px-3">ನಕ್ಷತ್ರ & ಪಾದ</th>
               </tr>
             </thead>
             <tbody id="sphutaTableBody" class="divide-y divide-emerald-50 font-medium text-emerald-950"></tbody>
@@ -340,9 +371,9 @@
         </div>
         
         <div class="hidden md:block mobile-scroll-x custom-scrollbar">
-          <table class="w-full text-left border-collapse text-xs">
+          <table class="w-full text-left border-collapse text-sm">
             <thead>
-              <tr class="bg-emerald-900 text-white text-[11px]">
+              <tr class="bg-emerald-900 text-white text-xs">
                 <th class="py-2.5 px-3">ಮಹಾದಶಾಧಿಪತಿ</th>
                 <th class="py-2.5 px-3">ಅವಧಿ (ವರ್ಷಗಳು)</th>
                 <th class="py-2.5 px-3 font-mono">ಪ್ರಾರಂಭ ದಿನಾಂಕ</th>
@@ -371,9 +402,9 @@
             <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-lg font-semibold">ರಾಶಿ ಆಧಾರಿತ (ಪೂರ್ಣ ೯ ಗ್ರಹಗಳು)</span>
           </div>
           <div class="mobile-scroll-x custom-scrollbar">
-            <table class="w-full text-left text-xs border-collapse">
+            <table class="w-full text-left text-sm border-collapse">
               <thead>
-                <tr class="bg-emerald-900 text-white text-[11px]">
+                <tr class="bg-emerald-900 text-white text-xs">
                   <th class="py-2.5 px-3">ಗ್ರಹ</th>
                   <th class="py-2.5 px-3">ಸಮಯದ ಹೆಸರು (# ಸಂಖ್ಯೆ)</th>
                   <th class="py-2.5 px-2 text-center">ವರ್ಗ</th>
@@ -394,9 +425,9 @@
             <span class="text-[11px] bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-lg font-semibold border border-amber-200">ಭಾವ ಚಲನೆ ಹೊಂದಿದ ಗ್ರಹಗಳು</span>
           </div>
           <div class="mobile-scroll-x custom-scrollbar">
-            <table class="w-full text-left text-xs border-collapse">
+            <table class="w-full text-left text-sm border-collapse">
               <thead>
-                <tr class="bg-emerald-900 text-white text-[11px]">
+                <tr class="bg-emerald-900 text-white text-xs">
                   <th class="py-2.5 px-3">ಗ್ರಹ</th>
                   <th class="py-2.5 px-3">ಚಲಿತ ವಿವರ</th>
                   <th class="py-2.5 px-3">ಹೊಸ ಸಮಯ (# ಸಂಖ್ಯೆ)</th>
@@ -421,68 +452,70 @@
       <section class="bg-white p-3 sm:p-4 rounded-2xl border border-emerald-100 shadow-xs space-y-3">
         <div class="flex flex-wrap items-center justify-between border-b border-emerald-100 pb-2 gap-1.5">
           <div>
-            <h3 class="text-xs sm:text-sm font-bold text-emerald-950 flex items-center gap-1.5">
+            <h3 class="text-sm sm:text-base font-bold text-emerald-950 flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-emerald-700"></span>
               480-ವಿರೂಪ ಷಡ್ಬಲ ಹಾಗೂ ಇಷ್ಟ-ಕಷ್ಟ ಫಲ
             </h3>
-            <p class="text-[11px] text-emerald-700 mt-0.5">60 ವಿರೂಪ = 1 ರೂಪ (8 Rupas Standard)</p>
+            <p class="text-xs text-emerald-800 mt-0.5">60 ವಿರೂಪ = 1 ರೂಪ (8 Rupas Standard)</p>
           </div>
+          <button type="button" id="btnToggleShadbalaDetails" onclick="toggleBalaSection('shadbala')" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 transition cursor-pointer">
+            <span>ವಿವರ ▼</span>
+          </button>
         </div>
 
         <div class="mobile-scroll-x custom-scrollbar">
-          <table class="w-full text-left border-collapse text-[11px]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr class="bg-emerald-900 text-white text-[10px] font-bold">
-                <th class="py-1.5 px-1.5">ಗ್ರಹ</th>
-                <th class="py-1.5 px-1 text-center font-mono">ಸ್ಥಾನ</th>
-                <th class="py-1.5 px-1 text-center font-mono">ದಿಗ್</th>
-                <th class="py-1.5 px-1 text-center font-mono">ಕಾಲ</th>
-                <th class="py-1.5 px-1 text-center font-mono">ಚೇಷ್ಟಾ</th>
-                <th class="py-1.5 px-1 text-center font-mono">ನೈಸರ್ಗಿಕ</th>
-                <th class="py-1.5 px-1 text-center font-mono">ದೃಗ್</th>
-                <th class="py-1.5 px-1.5 font-mono text-center font-bold bg-emerald-950">ವಿರೂಪ</th>
-                <th class="py-1.5 px-1.5 font-mono text-center font-bold bg-emerald-950">ರೂಪ</th>
-                <th class="py-1.5 px-1 font-mono text-center">ಕನಿಷ್ಠ</th>
-                <th class="py-1.5 px-1 font-mono text-center">ಅನುಪಾತ</th>
-                <th class="py-1.5 px-1 text-center">ಶ್ರೇಣಿ</th>
-                <th class="py-1.5 px-1 font-mono text-center text-emerald-200">ಇಷ್ಟ</th>
-                <th class="py-1.5 px-1 font-mono text-center text-rose-200">ಕಷ್ಟ</th>
-                <th class="py-1.5 px-1.5 text-center">ಸ್ಥಿತಿ</th>
+              <tr class="bg-emerald-900 text-white text-xs font-bold">
+                <th class="py-2 px-2">ಗ್ರಹ</th>
+                <th class="py-2 px-1.5 text-center font-mono shadbala-detail-col hidden">ಸ್ಥಾನ</th>
+                <th class="py-2 px-1.5 text-center font-mono shadbala-detail-col hidden">ದಿಗ್</th>
+                <th class="py-2 px-1.5 text-center font-mono shadbala-detail-col hidden">ಕಾಲ</th>
+                <th class="py-2 px-1.5 text-center font-mono shadbala-detail-col hidden">ಚೇಷ್ಟಾ</th>
+                <th class="py-2 px-1.5 text-center font-mono shadbala-detail-col hidden">ನೈಸರ್ಗಿಕ</th>
+                <th class="py-2 px-1.5 text-center font-mono shadbala-detail-col hidden">ದೃಗ್</th>
+                <th class="py-2 px-2 font-mono text-center font-bold bg-emerald-950">ವಿರೂಪ (ರೂಪ)</th>
+                <th class="py-2 px-1.5 font-mono text-center shadbala-detail-col hidden">ಕನಿಷ್ಠ</th>
+                <th class="py-2 px-1.5 font-mono text-center shadbala-detail-col hidden">ಅನುಪಾತ</th>
+                <th class="py-2 px-1.5 text-center">ಶ್ರೇಣಿ</th>
+                <th class="py-2 px-1.5 font-mono text-center text-emerald-200">ಇಷ್ಟ</th>
+                <th class="py-2 px-1.5 font-mono text-center text-rose-200">ಕಷ್ಟ</th>
+                <th class="py-2 px-2 text-center">ಸ್ಥಿತಿ</th>
               </tr>
             </thead>
-            <tbody id="shadbalaTableBody" class="divide-y divide-emerald-100 text-gray-900 font-medium"></tbody>
+            <tbody id="shadbalaTableBody" class="divide-y divide-emerald-100 text-gray-950 font-medium"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- 2. Detailed Sub-components Breakdown (Sthana & Kaala Bala) -->
-      <section class="bg-white p-3 sm:p-4 rounded-2xl border border-emerald-100 shadow-xs space-y-3">
+      <!-- 2. Detailed Sub-components Breakdown (Hidden by default until Shadbala Details is expanded) -->
+      <section id="shadbalaSubCard" class="hidden bg-white p-3 sm:p-4 rounded-2xl border border-emerald-100 shadow-xs space-y-3">
         <div class="border-b border-emerald-100 pb-2">
-          <h3 class="text-xs sm:text-sm font-bold text-emerald-950 flex items-center gap-1.5">
+          <h3 class="text-sm sm:text-base font-bold text-emerald-950 flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-teal-700"></span>
             ಸ್ಥಾನಬಲ ಮತ್ತು ಕಾಲಬಲ ಉಪ-ವಿಭಾಗಗಳು
           </h3>
         </div>
 
         <div class="mobile-scroll-x custom-scrollbar">
-          <table class="w-full text-left border-collapse text-[10px]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr class="bg-emerald-50 text-emerald-950 border-b border-emerald-200 font-bold">
-                <th class="py-1.5 px-1.5">ಗ್ರಹ</th>
-                <th class="py-1.5 px-1 text-center font-mono">ಉಚ್ಚ</th>
-                <th class="py-1.5 px-1 text-center font-mono">ಸಪ್ತವರ್ಗ</th>
-                <th class="py-1.5 px-1 text-center font-mono">ಓಜಯುಗ್ಮ</th>
-                <th class="py-1.5 px-1 text-center font-mono">ಕೇಂದ್ರಾದಿ</th>
-                <th class="py-1.5 px-1 text-center font-mono">ದ್ರೇಕ್ಕಾಣ</th>
-                <th class="py-1.5 px-1 text-center font-mono bg-emerald-100/70">ನತೋನ್ನತ</th>
-                <th class="py-1.5 px-1 text-center font-mono bg-emerald-100/70">ಪಕ್ಷ</th>
-                <th class="py-1.5 px-1 text-center font-mono bg-emerald-100/70">ತ್ರಿಭಾಗ</th>
-                <th class="py-1.5 px-1 text-center font-mono bg-emerald-100/70">ಅ-ಮಾ-ವಾ-ಹೋ</th>
-                <th class="py-1.5 px-1 text-center font-mono bg-emerald-100/70">ಅಯನ</th>
-                <th class="py-1.5 px-1 text-center font-mono bg-emerald-100/70">ಯುದ್ಧ</th>
+              <tr class="bg-emerald-50 text-emerald-950 border-b border-emerald-200 font-bold text-xs">
+                <th class="py-2 px-2">ಗ್ರಹ</th>
+                <th class="py-2 px-1.5 text-center font-mono">ಉಚ್ಚ</th>
+                <th class="py-2 px-1.5 text-center font-mono">ಸಪ್ತವರ್ಗ</th>
+                <th class="py-2 px-1.5 text-center font-mono">ಓಜಯುಗ್ಮ</th>
+                <th class="py-2 px-1.5 text-center font-mono">ಕೇಂದ್ರಾದಿ</th>
+                <th class="py-2 px-1.5 text-center font-mono">ದ್ರೇಕ್ಕಾಣ</th>
+                <th class="py-2 px-1.5 text-center font-mono bg-emerald-100/70">ನತೋನ್ನತ</th>
+                <th class="py-2 px-1.5 text-center font-mono bg-emerald-100/70">ಪಕ್ಷ</th>
+                <th class="py-2 px-1.5 text-center font-mono bg-emerald-100/70">ತ್ರಿಭಾಗ</th>
+                <th class="py-2 px-1.5 text-center font-mono bg-emerald-100/70">ಅ-ಮಾ-ವಾ-ಹೋ</th>
+                <th class="py-2 px-1.5 text-center font-mono bg-emerald-100/70">ಅಯನ</th>
+                <th class="py-2 px-1.5 text-center font-mono bg-emerald-100/70">ಯುದ್ಧ</th>
               </tr>
             </thead>
-            <tbody id="shadbalaSubTableBody" class="divide-y divide-emerald-50 text-gray-800 font-mono"></tbody>
+            <tbody id="shadbalaSubTableBody" class="divide-y divide-emerald-50 text-gray-900 font-mono"></tbody>
           </table>
         </div>
       </section>
@@ -491,53 +524,59 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <!-- Sripati Bhava Bala -->
         <section class="bg-white p-3 sm:p-4 rounded-2xl border border-emerald-100 shadow-xs space-y-2.5">
-          <div class="border-b border-emerald-100 pb-2">
-            <h3 class="text-xs sm:text-sm font-bold text-emerald-950 flex items-center gap-1.5">
+          <div class="flex items-center justify-between border-b border-emerald-100 pb-2 gap-1.5">
+            <h3 class="text-sm sm:text-base font-bold text-emerald-950 flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-amber-600"></span>
               ಶ್ರೀಪತಿ ಭಾವಬಲ (12 ಭಾವಗಳು)
             </h3>
+            <button type="button" id="btnToggleBhavaDetails" onclick="toggleBalaSection('bhava')" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 transition cursor-pointer">
+              <span>ವಿವರ ▼</span>
+            </button>
           </div>
           <div class="mobile-scroll-x custom-scrollbar">
-            <table class="w-full text-left border-collapse text-[11px]">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr class="bg-emerald-900 text-white text-[10px]">
-                  <th class="py-1.5 px-1.5">ಭಾವ</th>
-                  <th class="py-1.5 px-1 font-mono">ಮಧ್ಯ</th>
-                  <th class="py-1.5 px-1">ಅಧಿಪತಿ</th>
-                  <th class="py-1.5 px-1 text-center font-mono">ಅಧಿಪತಿ ಬಲ</th>
-                  <th class="py-1.5 px-1 text-center font-mono">ದಿಗ್ಬಲ</th>
-                  <th class="py-1.5 px-1 text-center font-mono">ದೃಗ್ಬಲ</th>
-                  <th class="py-1.5 px-1.5 text-center font-mono font-bold">ವಿರೂಪ (ಪ್ರಾಬಲ್ಯ)</th>
+                <tr class="bg-emerald-900 text-white text-xs">
+                  <th class="py-2 px-2">ಭಾವ</th>
+                  <th class="py-2 px-1.5 font-mono bhava-detail-col hidden">ಮಧ್ಯ</th>
+                  <th class="py-2 px-1.5">ಅಧಿಪತಿ</th>
+                  <th class="py-2 px-1.5 text-center font-mono bhava-detail-col hidden">ಅಧಿಪತಿ ಬಲ</th>
+                  <th class="py-2 px-1.5 text-center font-mono bhava-detail-col hidden">ದಿಗ್ಬಲ</th>
+                  <th class="py-2 px-1.5 text-center font-mono bhava-detail-col hidden">ದೃಗ್ಬಲ</th>
+                  <th class="py-2 px-2 text-center font-mono font-bold">ವಿರೂಪ (ಪ್ರಾಬಲ್ಯ)</th>
                 </tr>
               </thead>
-              <tbody id="bhavaBalaTableBody" class="divide-y divide-emerald-50 text-gray-900"></tbody>
+              <tbody id="bhavaBalaTableBody" class="divide-y divide-emerald-50 text-gray-950"></tbody>
             </table>
           </div>
         </section>
 
         <!-- Vimshopaka Bala (20-Point Scale) -->
         <section class="bg-white p-3 sm:p-4 rounded-2xl border border-emerald-100 shadow-xs space-y-2.5">
-          <div class="border-b border-emerald-100 pb-2">
-            <h3 class="text-xs sm:text-sm font-bold text-emerald-950 flex items-center gap-1.5">
+          <div class="flex items-center justify-between border-b border-emerald-100 pb-2 gap-1.5">
+            <h3 class="text-sm sm:text-base font-bold text-emerald-950 flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-purple-700"></span>
               ವಿಂಶೋಪಕ ಬಲ (20 ಅಂಕಗಳ ಮಾನದಂಡ)
             </h3>
+            <button type="button" id="btnToggleVimDetails" onclick="toggleBalaSection('vim')" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-xl border border-purple-300 bg-purple-50 hover:bg-purple-100 text-purple-950 transition cursor-pointer">
+              <span>ವಿವರ ▼</span>
+            </button>
           </div>
           <div class="mobile-scroll-x custom-scrollbar">
-            <table class="w-full text-left border-collapse text-[11px]">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr class="bg-emerald-900 text-white text-[10px]">
-                  <th class="py-1.5 px-2">ಗ್ರಹ</th>
-                  <th class="py-1.5 px-1.5 text-center font-mono">ಷಡ್ವರ್ಗ</th>
-                  <th class="py-1.5 px-1.5 text-center font-mono">ಸಪ್ತವರ್ಗ</th>
-                  <th class="py-1.5 px-1.5 text-center font-mono">ದಶವರ್ಗ</th>
-                  <th class="py-1.5 px-1.5 text-center font-mono font-bold bg-emerald-950">ಷೋಡಶವರ್ಗ</th>
+                <tr class="bg-emerald-900 text-white text-xs">
+                  <th class="py-2 px-2.5">ಗ್ರಹ</th>
+                  <th class="py-2 px-2 text-center font-mono vim-detail-col hidden">ಷಡ್ವರ್ಗ</th>
+                  <th class="py-2 px-2 text-center font-mono vim-detail-col hidden">ಸಪ್ತವರ್ಗ</th>
+                  <th class="py-2 px-2 text-center font-mono vim-detail-col hidden">ದಶವರ್ಗ</th>
+                  <th class="py-2 px-2 text-center font-mono font-bold bg-emerald-950">ಷೋಡಶವರ್ಗ (16)</th>
                 </tr>
               </thead>
-              <tbody id="vimshopakaTableBody" class="divide-y divide-emerald-50 text-gray-900 font-medium"></tbody>
+              <tbody id="vimshopakaTableBody" class="divide-y divide-emerald-50 text-gray-950 font-medium"></tbody>
             </table>
           </div>
-          <div class="p-2 rounded-xl bg-emerald-50/70 border border-emerald-200 text-[10px] text-emerald-900">
+          <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-950">
             <strong>ಗಮನಿಸಿ:</strong> 15+ = ಅತ್ಯುತ್ತಮ, 10–15 = ಮಧ್ಯಮ, 10 ಕ್ಕಿಂತ ಕಡಿಮೆ = ದುರ್ಬಲ.
           </div>
         </section>
@@ -658,9 +697,9 @@
         </div>
 
         <div class="mobile-scroll-x custom-scrollbar border border-emerald-200 rounded-xl">
-          <table class="w-full text-left border-collapse text-xs">
+          <table class="w-full text-left border-collapse text-sm">
             <thead>
-              <tr class="bg-emerald-50/90 text-gray-900 border-b border-emerald-200 text-[11px] font-bold">
+              <tr class="bg-emerald-50/90 text-gray-950 border-b border-emerald-200 text-xs font-bold">
                 <th class="py-2.5 px-3">ಗ್ರಹ</th>
                 <th class="py-2.5 px-3">ನಿರಯಣ ಸ್ಪುಟ</th>
                 <th class="py-2.5 px-3">D1 ಸಮಯ ಫಲ</th>
@@ -671,7 +710,7 @@
                 <th class="py-2.5 px-3">ಧಾನ್ಯ</th>
               </tr>
             </thead>
-            <tbody id="clientReportTableBody" class="divide-y divide-emerald-100 text-gray-900 font-medium"></tbody>
+            <tbody id="clientReportTableBody" class="divide-y divide-emerald-100 text-gray-950 font-medium"></tbody>
           </table>
         </div>
 
@@ -719,6 +758,27 @@
 
   <!-- ASTROLOGICAL SCRIPT & HIGH PRECISION ENGINE -->
   <script>
+    let IS_LARGE_TEXT = localStorage.getItem('vedaLargeTextMode') === 'true';
+
+    function applyLargeTextMode(enabled) {
+      IS_LARGE_TEXT = Boolean(enabled);
+      document.body.classList.toggle('large-text-mode', IS_LARGE_TEXT);
+      const btn = document.getElementById('largeTextToggleBtn');
+      const lbl = document.getElementById('largeTextBtnLabel');
+      if (btn) {
+        btn.className = IS_LARGE_TEXT
+          ? 'inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold rounded-xl border border-amber-500 text-white bg-amber-600 hover:bg-amber-700 transition shadow-xs cursor-pointer'
+          : 'inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold rounded-xl border border-amber-300 text-amber-950 bg-amber-50 hover:bg-amber-100 active:bg-amber-200 transition shadow-xs cursor-pointer';
+      }
+      if (lbl) lbl.textContent = IS_LARGE_TEXT ? 'ದೊಡ್ಡ ಅಕ್ಷರ ✓' : 'ದೊಡ್ಡ ಅಕ್ಷರ';
+      localStorage.setItem('vedaLargeTextMode', String(IS_LARGE_TEXT));
+    }
+
+    function toggleLargeTextMode() {
+      applyLargeTextMode(!IS_LARGE_TEXT);
+      showToast(IS_LARGE_TEXT ? 'ದೊಡ್ಡ ಅಕ್ಷರ ಮೋಡ್ ಆನ್ ಆಗಿದೆ' : 'ಸಾಮಾನ್ಯ ಅಕ್ಷರ ಗಾತ್ರ');
+    }
+
     function showToast(msg) {
       const toast = document.getElementById('toastNotification');
       const text = document.getElementById('toastMessage');
@@ -2413,8 +2473,43 @@
         });
       }
 
-      renderSingleChakra('chartContainerD1', d1Map, c.lagnaSphuta.rashiIdx, "ರಾಶಿ ಕುಂಡಲಿ", c.lagnaSphuta.formattedRel, true);
-      renderSingleChakra('chartContainerBhava', bhavaMap, c.lagnaSphuta.rashiIdx, "ಭಾವ ಕುಂಡಲಿ", "", false);
+      const planetOrder = ['Surya', 'Chandra', 'Kuja', 'Budha', 'Guru', 'Sukra', 'Shani', 'Rahu', 'Ketu'];
+      const d1SamayaHtml = `
+        <div class="mt-1.5 pt-1 border-t border-emerald-200/80 grid grid-cols-3 gap-x-1.5 gap-y-0.5 text-[9px] sm:text-[10px] leading-tight w-full px-0.5">
+          ${planetOrder.map(k => {
+            const p = c.planets[k];
+            const info = SAMAYA_DICT[p.samayaD1] || { cat: "ಶುಭ" };
+            const numColor = info.cat === 'ಶುಭ' ? 'text-emerald-700 font-extrabold' : 'text-rose-700 font-extrabold';
+            return `<div class="flex items-center justify-between bg-white/75 px-1 py-0.5 rounded border border-emerald-100/80">
+              <span class="text-emerald-950 font-semibold">${p.knName}</span>
+              <span class="font-mono ${numColor}">${p.samayaD1}</span>
+            </div>`;
+          }).join('')}
+        </div>
+      `;
+
+      const shiftedPlanets = planetOrder
+        .map(k => c.planets[k])
+        .filter(p => {
+          const d1House = ((p.sph.rashiIdx - c.lagnaSphuta.rashiIdx + 12) % 12) + 1;
+          return (p.bhavaPos !== d1House) || (p.samayaD1 !== p.samayaBhava);
+        });
+
+      const bhavaSamayaHtml = shiftedPlanets.length > 0
+        ? `<div class="mt-1.5 pt-1 border-t border-emerald-200/80 flex flex-wrap justify-center gap-1 text-[9px] sm:text-[10px] leading-tight w-full px-0.5">
+            ${shiftedPlanets.map(p => {
+              const info = SAMAYA_DICT[p.samayaBhava] || { cat: "ಶುಭ" };
+              const numColor = info.cat === 'ಶುಭ' ? 'text-emerald-700 font-extrabold' : 'text-rose-700 font-extrabold';
+              return `<div class="inline-flex items-center gap-1 bg-white/80 px-1.5 py-0.5 rounded border border-amber-200">
+                <span class="text-emerald-950 font-semibold">${p.knName}:</span>
+                <span class="font-mono ${numColor}">${p.samayaBhava}</span>
+              </div>`;
+            }).join('')}
+          </div>`
+        : `<div class="mt-1 text-[9px] text-emerald-700/80 italic">ಗ್ರಹ ಚಲನೆ ಇಲ್ಲ</div>`;
+
+      renderSingleChakra('chartContainerD1', d1Map, c.lagnaSphuta.rashiIdx, "ರಾಶಿ ಕುಂಡಲಿ", c.lagnaSphuta.formattedRel, true, d1SamayaHtml);
+      renderSingleChakra('chartContainerBhava', bhavaMap, c.lagnaSphuta.rashiIdx, "ಭಾವ ಕುಂಡಲಿ", "", false, bhavaSamayaHtml);
       
       const selector = document.getElementById('divisionalSelector');
       const selectedChart = selector ? selector.value : 'D9';
@@ -2451,7 +2546,7 @@
       renderSingleChakra('chartContainerDivisional', divMap, lagnaDivSign, `${chartType} ಕುಂಡಲಿ`, "", false);
     }
 
-    function renderSingleChakra(containerId, map, lagnaSign, title, lagnaDegStr, showDegrees) {
+    function renderSingleChakra(containerId, map, lagnaSign, title, lagnaDegStr, showDegrees, centerSubHtml = '') {
       const grid = [
         12, 1, 2, 3,
         11, null, null, 4,
@@ -2470,6 +2565,7 @@
             center.className = 'center-cell rounded-xl';
             center.innerHTML = `
               <div class="kn-font text-xs sm:text-sm font-bold text-emerald-950">${title}</div>
+              ${centerSubHtml}
             `;
             container.appendChild(center);
           }
@@ -2608,7 +2704,7 @@
 
         html += `
           <tr class="${r.isLagna ? 'bg-emerald-50/50 font-bold border-b border-emerald-100' : (r.isUpagraha ? 'bg-indigo-50/20 hover:bg-indigo-50/40' : 'hover:bg-emerald-50/40')} transition">
-            <td class="py-1.5 px-3 font-bold text-emerald-950 whitespace-nowrap flex items-center">
+            <td class="py-2 px-3 font-bold text-emerald-950 whitespace-nowrap flex items-center">
               ${r.isLagna ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-700 mr-1.5"></span>' : ''}
               <span>${r.name}</span>
               ${retroBadge}
@@ -2616,9 +2712,9 @@
               ${karakaBadge}
               ${upagrahaBadge}
             </td>
-            <td class="py-1.5 px-3 font-mono font-bold text-emerald-900 whitespace-nowrap text-[11px] sm:text-xs">${r.deg360}</td>
-            <td class="py-1.5 px-3 font-semibold whitespace-nowrap text-emerald-950 text-[11px] sm:text-xs">${r.rashi}</td>
-            <td class="py-1.5 px-3 whitespace-nowrap text-emerald-950 text-[11px] sm:text-xs">${r.nak}</td>
+            <td class="py-2 px-3 font-mono font-bold text-emerald-950 whitespace-nowrap text-xs sm:text-sm">${r.deg360}</td>
+            <td class="py-2 px-3 font-semibold whitespace-nowrap text-emerald-950 text-xs sm:text-sm">${r.rashi}</td>
+            <td class="py-2 px-3 whitespace-nowrap text-emerald-950 text-xs sm:text-sm">${r.nak}</td>
           </tr>
         `;
       });
@@ -2796,6 +2892,29 @@
       }
     }
 
+    let BALA_EXPANDED = { shadbala: false, bhava: false, vim: false };
+
+    function toggleBalaSection(section) {
+      BALA_EXPANDED[section] = !BALA_EXPANDED[section];
+      const isOpen = BALA_EXPANDED[section];
+
+      if (section === 'shadbala') {
+        document.querySelectorAll('.shadbala-detail-col').forEach(el => el.classList.toggle('hidden', !isOpen));
+        const subCard = document.getElementById('shadbalaSubCard');
+        if (subCard) subCard.classList.toggle('hidden', !isOpen);
+        const btn = document.getElementById('btnToggleShadbalaDetails');
+        if (btn) btn.innerHTML = isOpen ? '<span>ಸಂಕ್ಷಿಪ್ತ ▲</span>' : '<span>ವಿವರ ▼</span>';
+      } else if (section === 'bhava') {
+        document.querySelectorAll('.bhava-detail-col').forEach(el => el.classList.toggle('hidden', !isOpen));
+        const btn = document.getElementById('btnToggleBhavaDetails');
+        if (btn) btn.innerHTML = isOpen ? '<span>ಸಂಕ್ಷಿಪ್ತ ▲</span>' : '<span>ವಿವರ ▼</span>';
+      } else if (section === 'vim') {
+        document.querySelectorAll('.vim-detail-col').forEach(el => el.classList.toggle('hidden', !isOpen));
+        const btn = document.getElementById('btnToggleVimDetails');
+        if (btn) btn.innerHTML = isOpen ? '<span>ಸಂಕ್ಷಿಪ್ತ ▲</span>' : '<span>ವಿವರ ▼</span>';
+      }
+    }
+
     function renderShadbalaTable(c) {
       const sb = c.shadbala480;
       const tbody = document.getElementById('shadbalaTableBody');
@@ -2842,30 +2961,30 @@
       const keys7 = ['Surya', 'Chandra', 'Kuja', 'Budha', 'Guru', 'Sukra', 'Shani'];
 
       if (sb && tbody) {
+        const detCls = BALA_EXPANDED.shadbala ? '' : 'hidden';
         tbody.innerHTML = keys7.map(k => {
           const r = sb.planets[k];
           const isStrong = r.totalRupas >= r.reqRupas;
           const statusBadge = isStrong
-            ? `<span class="px-1.5 py-0.5 text-[9px] rounded font-bold border bg-emerald-50 text-emerald-900 border-emerald-300">ಬಲವಂತ</span>`
-            : `<span class="px-1.5 py-0.5 text-[9px] rounded font-bold border bg-amber-50 text-amber-900 border-amber-300">ನ್ಯೂನ</span>`;
+            ? `<span class="px-1.5 py-0.5 text-[10px] rounded font-bold border bg-emerald-50 text-emerald-900 border-emerald-300">ಬಲವಂತ</span>`
+            : `<span class="px-1.5 py-0.5 text-[10px] rounded font-bold border bg-amber-50 text-amber-900 border-amber-300">ನ್ಯೂನ</span>`;
 
           return `
             <tr class="hover:bg-emerald-50/50 transition">
-              <td class="py-1.5 px-1.5 font-bold text-gray-950 whitespace-nowrap">${r.knName}</td>
-              <td class="py-1.5 px-1 text-center font-mono">${r.sthanaTotal.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center font-mono">${r.digBala.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center font-mono">${r.kaalaTotal.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center font-mono">${r.chesta.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center font-mono">${r.naisargika.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center font-mono">${r.drikBala.toFixed(1)}</td>
-              <td class="py-1.5 px-1.5 text-center font-mono font-bold bg-emerald-50/60 text-emerald-950">${r.totalVirupa.toFixed(1)}</td>
-              <td class="py-1.5 px-1.5 text-center font-mono font-bold bg-emerald-50/60 text-emerald-950">${r.totalRupas.toFixed(2)}</td>
-              <td class="py-1.5 px-1 text-center font-mono text-gray-600">${r.reqRupas.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center font-mono font-bold ${r.ratio >= 1 ? 'text-emerald-800' : 'text-amber-800'}">${r.ratio.toFixed(2)}</td>
-              <td class="py-1.5 px-1 text-center font-bold"><span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-950 text-[9px]">#${r.rank}</span></td>
-              <td class="py-1.5 px-1 text-center font-mono font-bold text-emerald-800">${r.ishta.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center font-mono font-bold text-rose-800">${r.kashta.toFixed(1)}</td>
-              <td class="py-1.5 px-1.5 text-center whitespace-nowrap">${statusBadge}</td>
+              <td class="py-2 px-2 font-bold text-gray-950 whitespace-nowrap">${r.knName}</td>
+              <td class="py-2 px-1.5 text-center font-mono shadbala-detail-col ${detCls}">${r.sthanaTotal.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center font-mono shadbala-detail-col ${detCls}">${r.digBala.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center font-mono shadbala-detail-col ${detCls}">${r.kaalaTotal.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center font-mono shadbala-detail-col ${detCls}">${r.chesta.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center font-mono shadbala-detail-col ${detCls}">${r.naisargika.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center font-mono shadbala-detail-col ${detCls}">${r.drikBala.toFixed(1)}</td>
+              <td class="py-2 px-2 text-center font-mono font-bold bg-emerald-50/60 text-emerald-950 whitespace-nowrap">${r.totalVirupa.toFixed(1)} <span class="text-xs font-normal text-emerald-800">(${r.totalRupas.toFixed(2)})</span></td>
+              <td class="py-2 px-1.5 text-center font-mono text-gray-700 shadbala-detail-col ${detCls}">${r.reqRupas.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center font-mono font-bold shadbala-detail-col ${detCls} ${r.ratio >= 1 ? 'text-emerald-800' : 'text-amber-800'}">${r.ratio.toFixed(2)}</td>
+              <td class="py-2 px-1.5 text-center font-bold"><span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-950 text-xs">#${r.rank}</span></td>
+              <td class="py-2 px-1.5 text-center font-mono font-bold text-emerald-800">${r.ishta.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center font-mono font-bold text-rose-800">${r.kashta.toFixed(1)}</td>
+              <td class="py-2 px-2 text-center whitespace-nowrap">${statusBadge}</td>
             </tr>
           `;
         }).join('');
@@ -2876,24 +2995,25 @@
           const r = sb.planets[k];
           return `
             <tr class="hover:bg-emerald-50/40">
-              <td class="py-1.5 px-1.5 font-sans font-bold text-gray-900 whitespace-nowrap">${r.knName}</td>
-              <td class="py-1.5 px-1 text-center">${r.uchcha.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center">${r.saptavargaja.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center">${r.ojayugma.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center">${r.kendradi.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center">${r.drekkana.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center bg-emerald-50/40">${r.natonnata.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center bg-emerald-50/40">${r.paksha.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center bg-emerald-50/40">${r.tribhaga.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center bg-emerald-50/40">${r.amvh.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center bg-emerald-50/40">${r.ayana.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center bg-emerald-50/40 font-bold ${r.yuddha !== 0 ? 'text-rose-700' : ''}">${r.yuddha.toFixed(1)}</td>
+              <td class="py-2 px-2 font-sans font-bold text-gray-950 whitespace-nowrap">${r.knName}</td>
+              <td class="py-2 px-1.5 text-center">${r.uchcha.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center">${r.saptavargaja.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center">${r.ojayugma.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center">${r.kendradi.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center">${r.drekkana.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center bg-emerald-50/40">${r.natonnata.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center bg-emerald-50/40">${r.paksha.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center bg-emerald-50/40">${r.tribhaga.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center bg-emerald-50/40">${r.amvh.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center bg-emerald-50/40">${r.ayana.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center bg-emerald-50/40 font-bold ${r.yuddha !== 0 ? 'text-rose-700' : ''}">${r.yuddha.toFixed(1)}</td>
             </tr>
           `;
         }).join('');
       }
 
       if (sb && bhavaBody) {
+        const bhDetCls = BALA_EXPANDED.bhava ? '' : 'hidden';
         bhavaBody.innerHTML = sb.bhavaBalas.map(bh => {
           const rowColor = bh.rank <= 4
             ? 'bg-emerald-100/80 text-emerald-950'
@@ -2904,14 +3024,14 @@
 
           return `
             <tr class="${rowColor} transition">
-              <td class="py-1.5 px-1.5 font-bold whitespace-nowrap">${bh.bhavaNum}ನೇ ಭಾವ</td>
-              <td class="py-1.5 px-1 font-mono text-[10px] whitespace-nowrap">${format360Deg(bh.cuspDeg)}</td>
-              <td class="py-1.5 px-1 font-semibold whitespace-nowrap">${bh.lordKn}</td>
-              <td class="py-1.5 px-1 text-center font-mono">${bh.adhipatiBala.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center font-mono">${bh.bhavaDigBala.toFixed(1)}</td>
-              <td class="py-1.5 px-1 text-center font-mono">${bh.bhavaDrikBala.toFixed(1)}</td>
-              <td class="py-1.5 px-1.5 text-center font-mono font-bold whitespace-nowrap">
-                ${bh.totalVirupa.toFixed(1)} <span class="ml-1 px-1.5 py-0.5 rounded-full text-[9px] ${badgeColor}">#${bh.rank}</span>
+              <td class="py-2 px-2 font-bold whitespace-nowrap">${bh.bhavaNum}ನೇ ಭಾವ</td>
+              <td class="py-2 px-1.5 font-mono text-xs whitespace-nowrap bhava-detail-col ${bhDetCls}">${format360Deg(bh.cuspDeg)}</td>
+              <td class="py-2 px-1.5 font-semibold whitespace-nowrap">${bh.lordKn}</td>
+              <td class="py-2 px-1.5 text-center font-mono bhava-detail-col ${bhDetCls}">${bh.adhipatiBala.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center font-mono bhava-detail-col ${bhDetCls}">${bh.bhavaDigBala.toFixed(1)}</td>
+              <td class="py-2 px-1.5 text-center font-mono bhava-detail-col ${bhDetCls}">${bh.bhavaDrikBala.toFixed(1)}</td>
+              <td class="py-2 px-2 text-center font-mono font-bold whitespace-nowrap">
+                ${bh.totalVirupa.toFixed(1)} <span class="ml-1 px-2 py-0.5 rounded-full text-xs ${badgeColor}">#${bh.rank}</span>
               </td>
             </tr>
           `;
@@ -2919,13 +3039,14 @@
       }
 
       if (sb && vimBody) {
+        const vimDetCls = BALA_EXPANDED.vim ? '' : 'hidden';
         vimBody.innerHTML = sb.vimshopakaList.map(v => `
           <tr class="hover:bg-emerald-50/40 transition">
-            <td class="py-1.5 px-2 font-bold text-gray-950 whitespace-nowrap">${v.knName}</td>
-            <td class="py-1.5 px-1.5 text-center font-mono">${v.shad.toFixed(2)}</td>
-            <td class="py-1.5 px-1.5 text-center font-mono">${v.sapta.toFixed(2)}</td>
-            <td class="py-1.5 px-1.5 text-center font-mono">${v.dasha.toFixed(2)}</td>
-            <td class="py-1.5 px-1.5 text-center font-mono font-bold bg-emerald-50/60 ${v.shodasha >= 15 ? 'text-emerald-800' : (v.shodasha >= 10 ? 'text-amber-800' : 'text-rose-800')}">${v.shodasha.toFixed(2)} / 20</td>
+            <td class="py-2 px-2.5 font-bold text-gray-950 whitespace-nowrap">${v.knName}</td>
+            <td class="py-2 px-2 text-center font-mono vim-detail-col ${vimDetCls}">${v.shad.toFixed(2)}</td>
+            <td class="py-2 px-2 text-center font-mono vim-detail-col ${vimDetCls}">${v.sapta.toFixed(2)}</td>
+            <td class="py-2 px-2 text-center font-mono vim-detail-col ${vimDetCls}">${v.dasha.toFixed(2)}</td>
+            <td class="py-2 px-2 text-center font-mono font-bold bg-emerald-50/60 ${v.shodasha >= 15 ? 'text-emerald-800' : (v.shodasha >= 10 ? 'text-amber-800' : 'text-rose-800')}">${v.shodasha.toFixed(2)} / 20</td>
           </tr>
         `).join('');
       }
@@ -3268,6 +3389,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      applyLargeTextMode(IS_LARGE_TEXT);
       const now = new Date();
       const yyyy = now.getFullYear();
       const mm = String(now.getMonth() + 1).padStart(2, '0');
