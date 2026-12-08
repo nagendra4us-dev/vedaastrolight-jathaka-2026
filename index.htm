@@ -211,6 +211,10 @@
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
           <span>ಆರೋಗ್ಯ ಕ್ರಾಸ್-ವೆರಿಫಿಕೇಶನ್</span>
         </button>
+        <button onclick="switchTab('tabNamakarana')" id="btn-tabNamakarana" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-emerald-950 border border-emerald-300 hover:border-emerald-500 hover:bg-emerald-50 shadow-xs hover:shadow transition-all transform active:scale-95 cursor-pointer">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+          <span>ನಾಮಕರಣ</span>
+        </button>
         <button onclick="switchTab('tabClientReport')" id="btn-tabClientReport" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-emerald-950 border border-emerald-300 hover:border-emerald-500 hover:bg-emerald-50 shadow-xs hover:shadow transition-all transform active:scale-95 cursor-pointer">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
           <span>ರಿಪೋರ್ಟ್</span>
@@ -269,6 +273,9 @@
 
       <!-- Panchanga Ribbon -->
       <section id="panchangaRibbon" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></section>
+
+      <!-- Quick Namakshara Banner -->
+      <section id="quickNamaksharaBanner" class="bg-gradient-to-r from-amber-50/90 via-white to-emerald-50/90 p-3 rounded-2xl border border-amber-200/80 shadow-xs flex flex-wrap items-center justify-between gap-2 text-xs"></section>
 
       <!-- 3 South Indian Chakras Side-by-Side (With 16 Shodashvarga Selector on 3rd Chart) -->
       <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -632,6 +639,67 @@
       </section>
     </div>
 
+    <!-- TAB: ನಾಮಕರಣ (Namakarana & Name Compatibility Engine) -->
+    <div id="tabNamakarana" class="tab-content hidden space-y-4">
+      <section class="bg-white p-4 sm:p-5 rounded-2xl border border-emerald-100 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-emerald-950 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
+              ಶಾಸ್ತ್ರೋಕ್ತ ನಾಮಕರಣ ಹಾಗೂ ನಾಮಾಕ್ಷರ ಗಣಕ (Avahada Chakra & Tara Bala)
+            </h3>
+            <p class="text-xs text-emerald-700 mt-0.5">ಜನ್ಮ ನಕ್ಷತ್ರ ಪಾದಾಕ್ಷರ, ಲಗ್ನ & ಬಲಿಷ್ಠ ಗ್ರಹಾಕ್ಷರಗಳು ಹಾಗೂ ಹೆಸರಿನ ತಾರಾಬಲ-ರಾಶಿ ಹೊಂದಾಣಿಕೆ</p>
+          </div>
+        </div>
+
+        <!-- Recommended Letters Cards -->
+        <div id="namakaranaSuggestionsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+
+        <!-- Interactive Name Checker -->
+        <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-emerald-950 flex items-center gap-1.5">
+              <span>🔍</span>
+              <span>ಮಗುವಿನ ಹೆಸರು ಪರೀಕ್ಷಕ (Name Compatibility Checker)</span>
+            </h4>
+            <span class="text-[11px] text-emerald-700 font-medium">ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input type="text" id="babyNameInput" oninput="evaluateBabyName()" placeholder="ಉದಾ: ಪ್ರಣವ್, ಪೋಷಿತಾ, Pranav, Shreya..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-sm font-semibold text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <button type="button" onclick="evaluateBabyName()" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer">
+              ಹೆಸರು ಪರೀಕ್ಷಿಸಿ
+            </button>
+          </div>
+
+          <div id="babyNameResultBox" class="pt-1"></div>
+        </div>
+
+        <!-- Complete 27 Nakshatra Avahada Reference Accordion -->
+        <details class="rounded-2xl border border-emerald-100 bg-white overflow-hidden">
+          <summary class="px-4 py-2.5 bg-emerald-50/70 text-xs font-bold text-emerald-950 cursor-pointer select-none flex items-center justify-between">
+            <span>📖 ಸಂಪೂರ್ಣ ೨೭ ನಕ್ಷತ್ರಗಳ ನಾಮಾಕ್ಷರ ಪಟ್ಟಿ (ಅವಹಡ ಚಕ್ರ)</span>
+            <span class="text-emerald-700 text-[11px]">ತೆರೆಯಲು ಒತ್ತಿ ▼</span>
+          </summary>
+          <div class="mobile-scroll-x custom-scrollbar p-2">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-emerald-900 text-white">
+                  <th class="py-2 px-2.5">ನಕ್ಷತ್ರ</th>
+                  <th class="py-2 px-2 text-center">೧ನೇ ಪಾದ</th>
+                  <th class="py-2 px-2 text-center">೨ನೇ ಪಾದ</th>
+                  <th class="py-2 px-2 text-center">೩ನೇ ಪಾದ</th>
+                  <th class="py-2 px-2 text-center">೪ನೇ ಪಾದ</th>
+                  <th class="py-2 px-2.5">ರಾಶಿ</th>
+                </tr>
+              </thead>
+              <tbody id="avahadaTableBody" class="divide-y divide-emerald-50 text-emerald-950"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </div>
+
     <!-- TAB 7: ರಿಪೋರ್ಟ್ (Plain Text Copy-Paste Format + Summary Table) -->
     <div id="tabClientReport" class="tab-content hidden space-y-4">
       <section class="bg-white p-4 sm:p-6 rounded-2xl border border-emerald-200 shadow-xs space-y-5" id="printableReportArea">
@@ -972,6 +1040,49 @@
       "ಧೃತಿ", "ಶೂಲ", "ಗಂಡ", "ವೃದ್ಧಿ", "ಧ್ರುವ", "ವ್ಯಾಘಾತ", "ಹರ್ಷಣ",
       "ವಜ್ರ", "ಸಿದ್ಧಿ", "ವ್ಯತೀಪಾತ", "ವರೀಯಾನ್", "ಪರಿಘ", "ಶಿವ",
       "ಸಿದ್ಧ", "ಸಾಧ್ಯ", "ಶುಭ", "ಶುಕ್ಲ", "ಬ್ರಹ್ಮ", "ಐಂದ್ರ", "ವೈಧೃತಿ"
+    ];
+
+    // 27 Nakshatra Pada Syllables (Avahada Chakra - Kannada & English phonetics)
+    const AVAHADA_CHAKRA = [
+      { nak: "ಅಶ್ವಿನಿ", padas: ["ಚು (Chu)", "ಚೆ (Che)", "ಚೊ (Cho)", "ಲ (La)"], rashi: "ಮೇಷ", rashiIdx: 1, varga: "ಚ" },
+      { nak: "ಭರಣಿ", padas: ["ಲಿ (Li)", "ಲು (Lu)", "ಲೆ (Le)", "ಲೊ (Lo)"], rashi: "ಮೇಷ", rashiIdx: 1, varga: "ಯ" },
+      { nak: "ಕೃತಿಕಾ", padas: ["ಅ (A)", "ಇ (I/Ee)", "ಉ (U)", "ಎ (E)"], rashi: "ಮೇಷ / ವೃಷಭ", rashiIdx: 2, varga: "ಅ" },
+      { nak: "ರೋಹಿಣಿ", padas: ["ಒ (O)", "ವ (Va/Ba)", "ವಿ (Vi/Bi)", "ವು (Vu/Bu)"], rashi: "ವೃಷಭ", rashiIdx: 2, varga: "ವ" },
+      { nak: "ಮೃಗಶಿರಾ", padas: ["ವೆ (Ve/Be)", "ವೊ (Vo/Bo)", "ಕ (Ka)", "ಕಿ (Ki)"], rashi: "ವೃಷಭ / ಮಿಥುನ", rashiIdx: 3, varga: "ಕ" },
+      { nak: "ಆರಿದ್ರಾ", padas: ["ಕು (Ku)", "ಘ (Gha)", "ಙ (Ng)", "ಛ (Chha)"], rashi: "ಮಿಥುನ", rashiIdx: 3, varga: "ಕ" },
+      { nak: "ಪುನರ್ವಸು", padas: ["ಕೆ (Ke)", "ಕೊ (Ko)", "ಹ (Ha)", "ಹಿ (Hi)"], rashi: "ಮಿಥುನ / ಕರ್ಕಾಟಕ", rashiIdx: 4, varga: "ಕ" },
+      { nak: "ಪುಷ್ಯ", padas: ["ಹು (Hu)", "ಹೆ (He)", "ಹೊ (Ho)", "ಡ (Da)"], rashi: "ಕರ್ಕಾಟಕ", rashiIdx: 4, varga: "ಹ" },
+      { nak: "ಆಶ್ಲೇಷ", padas: ["ಡಿ (Di)", "ಡು (Du)", "ಡೆ (De)", "ಡೊ (Do)"], rashi: "ಕರ್ಕಾಟಕ", rashiIdx: 4, varga: "ಟ" },
+      { nak: "ಮಘ", padas: ["ಮ (Ma)", "ಮಿ (Mi)", "ಮು (Mu)", "ಮೆ (Me)"], rashi: "ಸಿಂಹ", rashiIdx: 5, varga: "ಪ" },
+      { nak: "ಪೂರ್ವಫಾಲ್ಗುಣಿ", padas: ["ಮೊ (Mo)", "ಟ (Ta)", "ಟಿ (Ti)", "ಟು (Tu)"], rashi: "ಸಿಂಹ", rashiIdx: 5, varga: "ಟ" },
+      { nak: "ಉತ್ತರಫಾಲ್ಗುಣಿ", padas: ["ಟೆ (Te)", "ಟೊ (To)", "ಪ (Pa)", "ಪಿ (Pi)"], rashi: "ಸಿಂಹ / ಕನ್ಯಾ", rashiIdx: 6, varga: "ಪ" },
+      { nak: "ಹಸ್ತ", padas: ["ಪು (Pu)", "ಷ (Sha)", "ಣ (Na)", "ಠ (Tha)"], rashi: "ಕನ್ಯಾ", rashiIdx: 6, varga: "ಪ" },
+      { nak: "ಚಿತ್ತಾ", padas: ["ಪೆ (Pe)", "ಪೊ (Po)", "ರ (Ra)", "ರಿ (Ri)"], rashi: "ಕನ್ಯಾ / ತುಲಾ", rashiIdx: 7, varga: "ರ" },
+      { nak: "ಸ್ವಾತಿ", padas: ["ರು (Ru)", "ರೆ (Re)", "ರೊ (Ro)", "ತ (Ta/Tha)"], rashi: "ತುಲಾ", rashiIdx: 7, varga: "ತ" },
+      { nak: "ವಿಶಾಖಾ", padas: ["ತಿ (Ti)", "ತು (Tu)", "ತೆ (Te)", "ತೊ (To)"], rashi: "ತುಲಾ / ವೃಶ್ಚಿಕ", rashiIdx: 8, varga: "ತ" },
+      { nak: "ಅನೂರಾಧಾ", padas: ["ನ (Na)", "ನಿ (Ni)", "ನು (Nu)", "ನೆ (Ne)"], rashi: "ವೃಶ್ಚಿಕ", rashiIdx: 8, varga: "ತ" },
+      { nak: "ಜ್ಯೇಷ್ಠ", padas: ["ನೊ (No)", "ಯ (Ya)", "ಯಿ (Yi)", "ಯು (Yu)"], rashi: "ವೃಶ್ಚಿಕ", rashiIdx: 8, varga: "ಯ" },
+      { nak: "ಮೂಲ", padas: ["ಯೆ (Ye)", "ಯೊ (Yo)", "ಭ (Bha)", "ಭಿ (Bhi)"], rashi: "ಧನು", rashiIdx: 9, varga: "ಪ" },
+      { nak: "ಪೂರ್ವಾಷಾಢ", padas: ["ಭು (Bhu)", "ಧ (Dha)", "ಫ (Pha)", "ಢ (Dha)"], rashi: "ಧನು", rashiIdx: 9, varga: "ತ" },
+      { nak: "ಉತ್ತರಾಷಾಢ", padas: ["ಭೆ (Bhe)", "ಭೊ (Bho)", "ಜ (Ja)", "ಜಿ (Ji)"], rashi: "ಧನು / ಮಕರ", rashiIdx: 10, varga: "ಚ" },
+      { nak: "ಶ್ರವಣ", padas: ["ಜು/ಖಿ (Ju/Khi)", "ಜೆ/ಖು (Je/Khu)", "ಜೊ/ಖೆ (Jo/Khe)", "ಗ/ಖೊ (Ga/Kho)"], rashi: "ಮಕರ", rashiIdx: 10, varga: "ಚ" },
+      { nak: "ಧನಿಷ್ಠ", padas: ["ಗ (Ga)", "ಗಿ (Gi)", "ಗು (Gu)", "ಗೆ (Ge)"], rashi: "ಮಕರ / ಕುಂಭ", rashiIdx: 11, varga: "ಕ" },
+      { nak: "ಶತಭಿಷ", padas: ["ಗೊ (Go)", "ಸ (Sa)", "ಸಿ (Si)", "ಸು (Su)"], rashi: "ಕುಂಭ", rashiIdx: 11, varga: "ಸ" },
+      { nak: "ಪೂರ್ವಾಭಾದ್ರ", padas: ["ಸೆ (Se)", "ಸೊ (So)", "ದ (Da)", "ದಿ (Di)"], rashi: "ಕುಂಭ / ಮೀನ", rashiIdx: 12, varga: "ತ" },
+      { nak: "ಉತ್ತರಾಭಾದ್ರ", padas: ["ದು (Du)", "ಥ (Tha)", "ಝ (Jha)", "ಞ (Nya)"], rashi: "ಮೀನ", rashiIdx: 12, varga: "ತ" },
+      { nak: "ರೇವತಿ", padas: ["ದೆ (De)", "ದೊ (Do)", "ಚ (Cha)", "ಚಿ (Chi)"], rashi: "ಮೀನ", rashiIdx: 12, varga: "ಚ" }
+    ];
+
+    const TARA_NAMES = [
+      { num: 1, name: "ಜನ್ಮ ತಾರೆ (Janma)", good: true, desc: "ಮಧ್ಯಮ ಶುಭ (ಸ್ವಭಾವ ಮತ್ತು ವ್ಯಕ್ತಿತ್ವ ವೃದ್ಧಿ)" },
+      { num: 2, name: "ಸಂಪತ್ ತಾರೆ (Sampat)", good: true, desc: "ಅತ್ಯುತ್ತಮ (ಧನ, ಐಶ್ವರ್ಯ, ಸಮೃದ್ಧಿ)" },
+      { num: 3, name: "ವಿಪತ್ ತಾರೆ (Vipat)", good: false, desc: "ಅಶುಭ (ತೊಂದರೆ, ಅಡೆತಡೆ — ತಪ್ಪಿಸುವುದು ಉತ್ತಮ)" },
+      { num: 4, name: "ಕ್ಷೇಮ ತಾರೆ (Kshema)", good: true, desc: "ಅತ್ಯುತ್ತಮ (ಆರೋಗ್ಯ, ಸುಖ, ನೆಮ್ಮದಿ)" },
+      { num: 5, name: "ಪ್ರತ್ಯರಿ ತಾರೆ (Pratyari)", good: false, desc: "ಅಶುಭ (ವಿರೋಧ, ಶತ್ರು ಭಯ — ತಪ್ಪಿಸುವುದು ಉತ್ತಮ)" },
+      { num: 6, name: "ಸಾಧಕ ತಾರೆ (Sadhaka)", good: true, desc: "ಅತ್ಯುತ್ತಮ (ಕಾರ್ಯಸಿದ್ಧಿ, ಯಶಸ್ಸು, ಸಾಧನೆ)" },
+      { num: 7, name: "ವಧ / ನೈಧನ ತಾರೆ (Naidhana)", good: false, desc: "ಅಶುಭ (ಕಷ್ಟ, ನಷ್ಟ — ಖಂಡಿತ ತಪ್ಪಿಸಿ)" },
+      { num: 8, name: "ಮಿತ್ರ ತಾರೆ (Mitra)", good: true, desc: "ಅತ್ಯುತ್ತಮ (ಸ್ನೇಹ, ಸಹಕಾರ, ಜನಪ್ರಿಯತೆ)" },
+      { num: 9, name: "ಪರಮ ಮಿತ್ರ ತಾರೆ (Parama Mitra)", good: true, desc: "ಅತ್ಯುತ್ತಮ (ಸರ್ವತೋಮುಖ ಅಭಿವೃದ್ಧಿ, ಭಾಗ್ಯ)" }
     ];
 
     const SAMAYA_DICT = {
@@ -2443,7 +2554,264 @@
       renderShadbalaTable(c);
       renderDietAndHealth(c);
       renderHealthCross(c);
+      renderNamakarana(c);
       renderClientSummary(c);
+    }
+
+    function getNamaksharaInfo(nakIdx, pada) {
+      const entry = AVAHADA_CHAKRA[nakIdx] || AVAHADA_CHAKRA[0];
+      const pIdx = Math.max(0, Math.min(3, (pada || 1) - 1));
+      return {
+        nakName: entry.nak,
+        pada: pIdx + 1,
+        syllable: entry.padas[pIdx],
+        allPadas: entry.padas,
+        rashi: entry.rashi,
+        rashiIdx: entry.rashiIdx
+      };
+    }
+
+    function matchNameToNakshatra(rawInput) {
+      const cleaned = (rawInput || '').trim().toLowerCase();
+      if (!cleaned) return null;
+
+      // Map Kannada vowel signs & consonants to phonetic prefix
+      const knMatraMap = {
+        'ಾ': 'a', 'ಿ': 'i', 'ೀ': 'i', 'ು': 'u', 'ೂ': 'u',
+        'ೆ': 'e', 'ೇ': 'e', 'ೈ': 'e', 'ೊ': 'o', 'ೋ': 'o', 'ೌ': 'o'
+      };
+      const knConsMap = {
+        'ಕ': 'k', 'ಖ': 'kh', 'ಗ': 'g', 'ಘ': 'gh', 'ಙ': 'ng',
+        'ಚ': 'ch', 'ಛ': 'chh', 'ಜ': 'j', 'ಝ': 'jh', 'ಞ': 'ny',
+        'ಟ': 't', 'ಠ': 'th', 'ಡ': 'd', 'ಢ': 'dh', 'ಣ': 'n',
+        'ತ': 't', 'ಥ': 'th', 'ದ': 'd', 'ಧ': 'dh', 'ನ': 'n',
+        'ಪ': 'p', 'ಫ': 'ph', 'ಬ': 'b', 'ಭ': 'bh', 'ಮ': 'm',
+        'ಯ': 'y', 'ರ': 'r', 'ಲ': 'l', 'ವ': 'v', 'ಶ': 'sh',
+        'ಷ': 'sh', 'ಸ': 's', 'ಹ': 'h', 'ಳ': 'l'
+      };
+      const knVowelMap = {
+        'ಅ': 'a', 'ಆ': 'a', 'ಇ': 'i', 'ಈ': 'i', 'ಉ': 'u', 'ಊ': 'u',
+        'ಎ': 'e', 'ಏ': 'e', 'ಐ': 'e', 'ಒ': 'o', 'ಓ': 'o', 'ಔ': 'o'
+      };
+
+      let phonetic = cleaned;
+      const firstChar = cleaned[0];
+      if (knVowelMap[firstChar]) {
+        phonetic = knVowelMap[firstChar];
+      } else if (knConsMap[firstChar]) {
+        const secondChar = cleaned[1] || '';
+        const vowel = knMatraMap[secondChar] || 'a';
+        phonetic = knConsMap[firstChar] + vowel;
+      } else {
+        // Normalize English variants (e.g., sh->s, ee->i, oo->u, th->t, bh->b)
+        phonetic = phonetic
+          .replace(/^sh/, 's')
+          .replace(/^chh/, 'ch')
+          .replace(/^ee/, 'i')
+          .replace(/^oo/, 'u')
+          .replace(/ee/g, 'i')
+          .replace(/oo/g, 'u');
+      }
+
+      // Build searchable syllable list from AVAHADA_CHAKRA
+      let bestMatch = null;
+      let bestScore = 0;
+
+      AVAHADA_CHAKRA.forEach((entry, nIdx) => {
+        entry.padas.forEach((padStr, pIdx) => {
+          const engPart = padStr.match(/\(([^)]+)\)/)?.[1] || '';
+          const variants = engPart.split('/').map(v => v.trim().toLowerCase());
+          variants.forEach(v => {
+            if (phonetic.startsWith(v) && v.length > bestScore) {
+              bestScore = v.length;
+              bestMatch = { nakIdx: nIdx, pada: pIdx + 1, syllable: padStr, entry };
+            }
+          });
+        });
+      });
+
+      // Fallback on first letter match if exact CV syllable didn't match
+      if (!bestMatch) {
+        const ch1 = phonetic[0];
+        AVAHADA_CHAKRA.forEach((entry, nIdx) => {
+          entry.padas.forEach((padStr, pIdx) => {
+            const engPart = padStr.match(/\(([^)]+)\)/)?.[1] || '';
+            const variants = engPart.split('/').map(v => v.trim().toLowerCase());
+            if (!bestMatch && variants.some(v => v[0] === ch1)) {
+              bestMatch = { nakIdx: nIdx, pada: pIdx + 1, syllable: padStr, entry };
+            }
+          });
+        });
+      }
+
+      return bestMatch;
+    }
+
+    function renderNamakarana(c) {
+      const moonSph = c.planets.Chandra.sph;
+      const lagnaSph = c.lagnaSphuta;
+      const birthNam = getNamaksharaInfo(moonSph.nakIdx, moonSph.pada);
+      const lagnaNam = getNamaksharaInfo(lagnaSph.nakIdx, lagnaSph.pada);
+
+      // Find strongest planet from 480-Virupa Shadbala
+      let strongestKey = 'Guru';
+      if (c.shadbala480 && c.shadbala480.planets) {
+        const ranked = Object.values(c.shadbala480.planets).sort((a, b) => a.rank - b.rank);
+        if (ranked[0]) strongestKey = ranked[0].key;
+      }
+      const strongP = c.planets[strongestKey];
+      const strongNam = getNamaksharaInfo(strongP.sph.nakIdx, strongP.sph.pada);
+
+      // 1. Quick Banner on Main Tab
+      const banner = document.getElementById('quickNamaksharaBanner');
+      if (banner) {
+        banner.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-lg bg-amber-600 text-white font-bold text-[11px]">ನಾಮಾಕ್ಷರ</span>
+            <span class="text-emerald-950 font-semibold">
+              ಜನ್ಮ ನಕ್ಷತ್ರ: <strong>${birthNam.nakName} (${birthNam.pada}ನೇ ಪಾದ)</strong> ➔ ಮುಖ್ಯ ಅಕ್ಷರ:
+              <span class="px-2 py-0.5 rounded-md bg-emerald-800 text-amber-300 font-bold ml-1">${birthNam.syllable}</span>
+            </span>
+            <span class="text-emerald-400 hidden sm:inline">|</span>
+            <span class="text-emerald-900">
+              ಪರ್ಯಾಯ (${strongP.knName}): <strong>${strongNam.syllable}</strong>
+            </span>
+          </div>
+          <button type="button" onclick="switchTab('tabNamakarana')" class="text-[11px] font-bold text-emerald-800 hover:text-emerald-950 underline cursor-pointer">
+            ಹೆಸರು ಪರೀಕ್ಷಿಸಿ ➔
+          </button>
+        `;
+      }
+
+      // 2. Suggestions Grid in Namakarana Tab
+      const sugGrid = document.getElementById('namakaranaSuggestionsGrid');
+      if (sugGrid) {
+        sugGrid.innerHTML = `
+          <div class="p-3.5 rounded-2xl border-2 border-emerald-400 bg-emerald-50/60 shadow-2xs space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-emerald-800 uppercase">೧. ಜನ್ಮ ನಕ್ಷತ್ರ ಪಾದಾಕ್ಷರ (ಮುಖ್ಯ)</span>
+              <span class="px-2 py-0.5 text-[10px] rounded bg-emerald-800 text-white font-bold">ಅತ್ಯುತ್ತಮ</span>
+            </div>
+            <div class="text-lg font-extrabold text-emerald-950">${birthNam.syllable}</div>
+            <div class="text-xs text-emerald-900">ನಕ್ಷತ್ರ: <strong>${birthNam.nakName}</strong> (${birthNam.pada}ನೇ ಪಾದ) • ರಾಶಿ: <strong>${birthNam.rashi}</strong></div>
+            <div class="text-[11px] text-emerald-700 pt-1 border-t border-emerald-200/70">ಇದೇ ನಕ್ಷತ್ರದ ಇತರೆ ಪಾದಗಳು: ${birthNam.allPadas.join(', ')}</div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl border border-amber-300 bg-amber-50/50 shadow-2xs space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-amber-900 uppercase">೨. ಬಲಿಷ್ಠ ಗ್ರಹ ನಕ್ಷತ್ರಾಕ್ಷರ (#1 ಶ್ರೇಣಿ)</span>
+              <span class="px-2 py-0.5 text-[10px] rounded bg-amber-600 text-white font-bold">${strongP.knName}</span>
+            </div>
+            <div class="text-lg font-extrabold text-amber-950">${strongNam.syllable}</div>
+            <div class="text-xs text-amber-950">ಗ್ರಹ ಸ್ಥಿತ ನಕ್ಷತ್ರ: <strong>${strongNam.nakName}</strong> (${strongNam.pada}ನೇ ಪಾದ)</div>
+            <div class="text-[11px] text-amber-800 pt-1 border-t border-amber-200/70">ಷಡ್ಬಲದಲ್ಲಿ ಬಲಿಷ್ಠ ಗ್ರಹದ ಅಕ್ಷರದಿಂದ ಆಯುಷ್ಯ & ಯಶಸ್ಸು ವೃದ್ಧಿ.</div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl border border-teal-200 bg-teal-50/40 shadow-2xs space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-teal-900 uppercase">೩. ಜನ್ಮ ಲಗ್ನ ನಕ್ಷತ್ರಾಕ್ಷರ</span>
+              <span class="px-2 py-0.5 text-[10px] rounded bg-teal-700 text-white font-bold">${lagnaSph.rashiName} ಲಗ್ನ</span>
+            </div>
+            <div class="text-lg font-extrabold text-teal-950">${lagnaNam.syllable}</div>
+            <div class="text-xs text-teal-950">ಲಗ್ನ ನಕ್ಷತ್ರ: <strong>${lagnaNam.nakName}</strong> (${lagnaNam.pada}ನೇ ಪಾದ)</div>
+            <div class="text-[11px] text-teal-800 pt-1 border-t border-teal-200/70">ವ್ಯಕ್ತಿತ್ವ ಮತ್ತು ಆರೋಗ್ಯ ಬಲವರ್ಧನೆಗೆ ಪರ್ಯಾಯ ಅಕ್ಷರ.</div>
+          </div>
+        `;
+      }
+
+      // 3. Populate Avahada Reference Table (Highlighting Birth Nakshatra)
+      const avBody = document.getElementById('avahadaTableBody');
+      if (avBody) {
+        avBody.innerHTML = AVAHADA_CHAKRA.map((row, idx) => {
+          const isBirth = (idx === moonSph.nakIdx);
+          return `
+            <tr class="${isBirth ? 'bg-emerald-100/80 font-bold' : 'hover:bg-emerald-50/40'}">
+              <td class="py-1.5 px-2.5 whitespace-nowrap">${row.nak} ${isBirth ? '<span class="ml-1 px-1.5 py-0.2 bg-emerald-800 text-white text-[9px] rounded">ಜನ್ಮ ನಕ್ಷತ್ರ</span>' : ''}</td>
+              ${row.padas.map((pStr, pI) => {
+                const isExact = isBirth && (pI + 1 === moonSph.pada);
+                return `<td class="py-1.5 px-2 text-center font-mono ${isExact ? 'bg-amber-300 text-emerald-950 rounded font-extrabold' : ''}">${pStr}</td>`;
+              }).join('')}
+              <td class="py-1.5 px-2.5 whitespace-nowrap text-emerald-800">${row.rashi}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      evaluateBabyName();
+    }
+
+    function evaluateBabyName() {
+      const c = CURRENT_CALC;
+      const resBox = document.getElementById('babyNameResultBox');
+      const inp = document.getElementById('babyNameInput');
+      if (!c || !resBox || !inp) return;
+
+      const nameVal = inp.value.trim();
+      if (!nameVal) {
+        resBox.innerHTML = `<div class="text-xs text-emerald-800 italic">ಮೇಲಿನ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಮಗುವಿನ ಹೆಸರನ್ನು ನಮೂದಿಸಿದರೆ ತಾರಾಬಲ ಮತ್ತು ರಾಶಿ ಹೊಂದಾಣಿಕೆ ತಕ್ಷಣ ಕಾಣಿಸುತ್ತದೆ.</div>`;
+        return;
+      }
+
+      const matched = matchNameToNakshatra(nameVal);
+      if (!matched) {
+        resBox.innerHTML = `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">ಈ ಅಕ್ಷರಕ್ಕೆ ಅವಹಡ ಚಕ್ರದ ನಕ್ಷತ್ರ ಗುರುತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಸರಳ ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರಗಳಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ.</div>`;
+        return;
+      }
+
+      const janmaNakIdx = c.planets.Chandra.sph.nakIdx;
+      const janmaRashiIdx = c.planets.Chandra.sph.rashiIdx;
+
+      // Tara Bala calculation: count from Janma Nakshatra to Nama Nakshatra (1..27), mod 9
+      const nakCount = ((matched.nakIdx - janmaNakIdx + 27) % 27) + 1;
+      const taraRem = ((nakCount - 1) % 9); // 0..8
+      const taraInfo = TARA_NAMES[taraRem];
+
+      // Nama Rashi vs Janma Rashi relation (1..12)
+      const rashiDiff = ((matched.entry.rashiIdx - janmaRashiIdx + 12) % 12) + 1;
+      const isBadRashi = [6, 8, 12].includes(rashiDiff);
+      const rashiRelText = isBadRashi
+        ? `${rashiDiff}ನೇ ಸ್ಥಾನ (${rashiDiff === 6 || rashiDiff === 8 ? 'ಷಡಷ್ಟಕ ದೋಷ' : 'ದ್ವಿದ್ವಾದಶ'}) — ಅಶುಭ`
+        : `${rashiDiff}ನೇ ಸ್ಥಾನ (ಶುಭ ರಾಶಿ ಹೊಂದಾಣಿಕೆ)`;
+
+      const overallGood = taraInfo.good && !isBadRashi;
+      const cardStyle = overallGood
+        ? 'bg-emerald-50 border-emerald-400 text-emerald-950'
+        : (!taraInfo.good && isBadRashi ? 'bg-rose-50 border-rose-400 text-rose-950' : 'bg-amber-50 border-amber-400 text-amber-950');
+
+      const verdictBadge = overallGood
+        ? '<span class="px-3 py-1 rounded-xl bg-emerald-700 text-white text-xs font-bold">✅ ಅತ್ಯುತ್ತಮ ಹೊಂದಾಣಿಕೆ (ಶುಭ)</span>'
+        : (!taraInfo.good && isBadRashi
+            ? '<span class="px-3 py-1 rounded-xl bg-rose-700 text-white text-xs font-bold">❌ ಹೊಂದಾಣಿಕೆ ಇಲ್ಲ (ಬದಲಿಸಿ)</span>'
+            : '<span class="px-3 py-1 rounded-xl bg-amber-600 text-white text-xs font-bold">⚠️ ಮಧ್ಯಮ ಹೊಂದಾಣಿಕೆ</span>');
+
+      resBox.innerHTML = `
+        <div class="p-3.5 rounded-2xl border-2 ${cardStyle} space-y-2.5 shadow-2xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-2">
+            <div>
+              <span class="text-xs opacity-75">ಪರೀಕ್ಷಿಸಿದ ಹೆಸರು:</span>
+              <strong class="text-base ml-1">"${nameVal}"</strong>
+              <span class="ml-2 px-2 py-0.5 rounded bg-white/80 text-xs font-mono font-bold border border-black/10">ಅಕ್ಷರ: ${matched.syllable}</span>
+            </div>
+            ${verdictBadge}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-white/80 border border-black/5">
+              <div class="text-[11px] opacity-75 font-semibold">ನಾಮ ನಕ್ಷತ್ರ & ರಾಶಿ</div>
+              <div class="font-bold mt-0.5">${matched.entry.nak} (${matched.pada}ನೇ ಪಾದ) • ${matched.entry.rashi}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/80 border border-black/5">
+              <div class="text-[11px] opacity-75 font-semibold">ತಾರಾಬಲ (Tara Bala)</div>
+              <div class="font-bold mt-0.5 ${taraInfo.good ? 'text-emerald-800' : 'text-rose-700'}">${taraInfo.name}</div>
+              <div class="text-[10px] opacity-85 mt-0.5">${taraInfo.desc}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/80 border border-black/5">
+              <div class="text-[11px] opacity-75 font-semibold">ಜನ್ಮ ರಾಶಿಯಿಂದ ನಾಮ ರಾಶಿ</div>
+              <div class="font-bold mt-0.5 ${!isBadRashi ? 'text-emerald-800' : 'text-rose-700'}">${rashiRelText}</div>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function renderSouthIndianCharts(c) {
@@ -3280,7 +3648,7 @@
       const activeTab = document.getElementById(tabId);
       if (activeTab) activeTab.classList.remove('hidden');
 
-      const btnIds = ['btn-tabMain', 'btn-tabDasha', 'btn-tabSamaya', 'btn-tabBala', 'btn-tabDiet', 'btn-tabHealthCross', 'btn-tabClientReport'];
+      const btnIds = ['btn-tabMain', 'btn-tabDasha', 'btn-tabSamaya', 'btn-tabBala', 'btn-tabDiet', 'btn-tabHealthCross', 'btn-tabNamakarana', 'btn-tabClientReport'];
       btnIds.forEach(bId => {
         const btn = document.getElementById(bId);
         if (!btn) return;
